@@ -1,0 +1,25 @@
+api = 1
+description = "GNU M4, the macro processor, built from source."
+format = 1
+keywords = [ "macro", "m4", "tool" ]
+library = "m4"
+license = "GPL-3.0-or-later"
+published = 2026-11-28T17:12:16Z
+recipe = "apotocki/m4"
+recipe-sha256 = "c8b1a2210055ea996e0daad011ae0e607d07fabfe73932c38378af6da5e4b3e0"
+recipe-source = { commit = "512061c204c2fd57a7dc2c156f7a2b9fdd1d8266", git = "https://github.com/otok-dev/recipes", path = "recipes/m4/1.4/windows" }
+revision = 1
+source = { mirrors = [ "https://ftpmirror.gnu.org/gnu/m4/m4-1.4.21.tar.xz" ], sha256 = "f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66", url = "https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz" }
+variant = "windows"
+version = "1.4.21"
+
+[platforms]
+architectures = { windows = [ "x86_64" ] }
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "m4" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 4.4.1" }
