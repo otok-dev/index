@@ -1,0 +1,24 @@
+api = 1
+description = "GNU Bison, the parser generator: win_bison of winflexbison."
+format = 1
+keywords = [ "parser", "generator", "yacc", "tool" ]
+library = "bison"
+license = "GPL-3.0-or-later"
+recipe = "apotocki/bison"
+recipe-sha256 = "f519728399fe21c99fa5e2238730f0b26a5545fcb86aa42f2a12beb6449953e4"
+recipe-source = { commit = "4d033b5f2282144aef640dc8d888ce7b18d7e51a", git = "https://github.com/otok-dev/recipes", path = "recipes/bison/3.8/windows" }
+revision = 3
+source = { sha256 = "9b4bbddc13d4ff53593b4d660aa7e6fcd30febf3127daa5043ebe5cc5b679770", url = "https://github.com/lexxmark/winflexbison/archive/refs/tags/v2.5.26.tar.gz" }
+variant = "windows"
+version = "3.8.2"
+
+[platforms]
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "bison" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
