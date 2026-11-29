@@ -1,0 +1,17 @@
+api = 1
+description = "The Vulkan headers: the C API of Vulkan and Vulkan Video (vulkan/vulkan.h), and Vulkan-Hpp's C++ bindings (vulkan/vulkan.hpp)."
+format = 1
+keywords = [ "vulkan", "graphics", "gpu", "headers", "header-only" ]
+library = "vulkan-headers"
+license = "Apache-2.0 OR MIT"
+recipe = "apotocki/vulkan-headers"
+recipe-sha256 = "ebeaccbd4b5c4ab8826c770af37b4e9c4ce31ce1df848ecdf1cb35052517c74d"
+recipe-source = { commit = "b563a1476899b64d1fba6444d18ff0c6575645ca", git = "https://github.com/otok-dev/recipes", path = "recipes/vulkan-headers/1.4/linux" }
+revision = 1
+source = { commit = "d277a0a3cda9c682708c93279f0c72cd6b0ae3f3", git = "https://github.com/KhronosGroup/Vulkan-Headers", tag = "v1.4.369" }
+variant = "linux"
+version = "1.4.369"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
