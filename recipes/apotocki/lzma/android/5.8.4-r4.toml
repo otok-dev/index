@@ -1,0 +1,23 @@
+api = 1
+description = "liblzma, the LZMA and XZ compression library of XZ Utils."
+format = 1
+keywords = [ "compression", "lzma", "xz" ]
+library = "lzma"
+license = "0BSD"
+linkage = [ "static", "dynamic" ]
+published = 2026-11-29T23:10:18Z
+recipe = "apotocki/lzma"
+recipe-sha256 = "42bf5a41e6a3962fd720cb7f4c6dd1470ba404984223f264aa955424ae627676"
+recipe-source = { commit = "b563a1476899b64d1fba6444d18ff0c6575645ca", git = "https://github.com/otok-dev/recipes", path = "recipes/lzma/5.8/android" }
+revision = 4
+source = { commit = "d3e650e63c110e830fd5391e7f8b45df0b91d3da", git = "https://github.com/tukaani-project/xz", tag = "v5.8.4" }
+variant = "android"
+version = "5.8.4"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
