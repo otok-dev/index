@@ -1,0 +1,40 @@
+api = 1
+c-standard = ">= 11"
+description = "FFmpeg's libraries (avutil, avcodec, avformat, avfilter, swscale, swresample) under the LGPL."
+format = 1
+keywords = [ "video", "audio", "codec", "multimedia", "ffmpeg" ]
+library = "ffmpeg"
+license = "LGPL-2.1-or-later"
+linkage = [ "static", "dynamic" ]
+published = 2026-11-29T13:57:23Z
+recipe = "apotocki/ffmpeg"
+recipe-sha256 = "fb8bace368bd874210ada7f18a9d5e8b1d1bcb73a2f525645ab85ec34f00d0a0"
+recipe-source = { commit = "0c264a4ef40c8c8b185ca564fc129ed6676c9ee4", git = "https://github.com/otok-dev/recipes", path = "recipes/ffmpeg/9.0/windows" }
+revision = 1
+source = { commit = "76c070aa057b590b75343e848f8b98b03c496572", git = "https://github.com/FFmpeg/FFmpeg", tag = "n9.0.3" }
+variant = "windows"
+version = "9.0.3"
+
+[deps.dav1d]
+default-recipe = "apotocki/dav1d"
+version = ">= 1.0"
+when = { option = "dav1d" }
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+version = ">= 1.2"
+
+[options.dav1d]
+default = true
+doc = "AV1 decoding with dav1d (the decoder libdav1d), much faster than FFmpeg's own AV1 decoder."
+type = "bool"
+
+[platforms]
+architectures = { windows = [ "x86_64" ] }
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+nasm = { default-recipe = "apotocki/nasm", version = ">= 2.13", when = { arch = [ "x86_64" ] } }
+pkg-config = { default-recipe = "apotocki/pkgconf", version = ">= 1" }
