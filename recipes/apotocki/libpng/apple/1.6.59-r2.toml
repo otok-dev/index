@@ -1,0 +1,23 @@
+api = 1
+description = "libpng, the reference library for PNG images."
+format = 1
+keywords = [ "png", "image" ]
+library = "libpng"
+license = "libpng-2.0"
+linkage = [ "static", "dynamic" ]
+published = 2026-11-29T23:12:31Z
+recipe = "apotocki/libpng"
+recipe-sha256 = "d425f01cab6fb6b23d869936da5d571d630607610e4b00b94e06e4f645cb0c22"
+recipe-source = { commit = "b563a1476899b64d1fba6444d18ff0c6575645ca", git = "https://github.com/otok-dev/recipes", path = "recipes/libpng/1.6/apple" }
+revision = 2
+source = { commit = "cd952f49f95bb27154ae77dbb103032d95f6e580", git = "https://github.com/pnggroup/libpng", tag = "v1.6.59" }
+variant = "apple"
+version = "1.6.59"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
