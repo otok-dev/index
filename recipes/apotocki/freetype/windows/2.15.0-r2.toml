@@ -1,0 +1,22 @@
+api = 1
+description = "FreeType, the font rasterizer."
+format = 1
+keywords = [ "font", "truetype", "rasterizer" ]
+library = "freetype"
+license = "FTL OR GPL-2.0-or-later"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/freetype"
+recipe-sha256 = "628eff0ee0a5db0681e48f16c52358614905d104bd7f34db863d32d3aa553e9d"
+recipe-source = { commit = "457607233c98dd2ba7207c5efae05b4a4bc657f7", git = "https://github.com/otok-dev/recipes", path = "recipes/freetype/2.15/windows" }
+revision = 2
+source = { commit = "37515cf56ba3349656049edbed89ffc6f6466f2d", git = "https://gitlab.freedesktop.org/freetype/freetype.git", tag = "VER-2-15-0" }
+variant = "windows"
+version = "2.15.0"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
