@@ -1,0 +1,22 @@
+api = 1
+description = "Mbed TLS, a small, portable implementation of TLS, DTLS, X.509 and the PSA Cryptography API."
+format = 1
+keywords = [ "tls", "ssl", "x509", "crypto", "cryptography", "psa" ]
+library = "mbedtls"
+license = "Apache-2.0 OR GPL-2.0-or-later"
+linkage = [ "static" ]
+recipe = "apotocki/mbedtls"
+recipe-sha256 = "032319fc4db4406b21322bfede0934c1d3315989dad1d4f4e58fbb090c5e5db2"
+recipe-source = { commit = "2021f989766bf1c13c5551487ff4949b36be8b98", git = "https://github.com/otok-dev/recipes", path = "recipes/mbedtls/4.3/windows" }
+revision = 1
+source = { sha256 = "1c87cba094cb40f097ebe0eba440a74939b71dab4e1d0d566bc90749ff381d18", url = "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.3.0/mbedtls-4.3.0.tar.bz2" }
+variant = "windows"
+version = "4.3.0"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
