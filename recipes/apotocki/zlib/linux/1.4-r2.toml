@@ -1,0 +1,22 @@
+api = 1
+description = "zlib, the general-purpose compression library."
+format = 1
+keywords = [ "compression", "deflate", "zlib" ]
+library = "zlib"
+license = "Zlib"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/zlib"
+recipe-sha256 = "09fb53a1479f728197613db3c8b17b9d04b74ad16dfdf5ef13a061aa2576e68f"
+recipe-source = { commit = "b563a1476899b64d1fba6444d18ff0c6575645ca", git = "https://github.com/otok-dev/recipes", path = "recipes/zlib/1.4/linux" }
+revision = 2
+source = { sha256 = "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584", url = "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz" }
+variant = "linux"
+version = "1.4"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
