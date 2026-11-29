@@ -1,0 +1,23 @@
+api = 1
+description = "Zstandard, a fast lossless compression algorithm."
+format = 1
+keywords = [ "compression", "zstd" ]
+library = "zstd"
+license = "BSD-3-Clause OR GPL-2.0-only"
+linkage = [ "static", "dynamic" ]
+published = 2026-11-29T23:06:40Z
+recipe = "apotocki/zstd"
+recipe-sha256 = "e724b0c2dc0ddef18338ed9bfcdbb47c604cb7af9d995255953ac79c50e3f11f"
+recipe-source = { commit = "b563a1476899b64d1fba6444d18ff0c6575645ca", git = "https://github.com/otok-dev/recipes", path = "recipes/zstd/1.5/apple" }
+revision = 3
+source = { sha256 = "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3", url = "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz" }
+variant = "apple"
+version = "1.5.7"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
