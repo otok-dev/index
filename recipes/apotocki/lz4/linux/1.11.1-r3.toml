@@ -1,0 +1,23 @@
+api = 1
+description = "LZ4, an extremely fast lossless compression library."
+format = 1
+keywords = [ "compression", "lz4" ]
+library = "lz4"
+license = "BSD-2-Clause"
+linkage = [ "static", "dynamic" ]
+published = 2026-11-29T23:20:12Z
+recipe = "apotocki/lz4"
+recipe-sha256 = "bea6ce18d026a79fc9fe421a87e1ed3500bccc3ff39465b453a4bbc04a8798ce"
+recipe-source = { commit = "d3d0d89650a2bcda1ea5692da07cd45da0888cdf", git = "https://github.com/otok-dev/recipes", path = "recipes/lz4/1.11/linux" }
+revision = 3
+source = { commit = "aa4647fad575d01a874aaaadcdbe8e6a40e072f5", git = "https://github.com/lz4/lz4", tag = "v1.11.1" }
+variant = "linux"
+version = "1.11.1"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
