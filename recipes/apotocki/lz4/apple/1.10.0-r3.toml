@@ -1,0 +1,22 @@
+api = 1
+description = "LZ4, an extremely fast lossless compression library."
+format = 1
+keywords = [ "compression", "lz4" ]
+library = "lz4"
+license = "BSD-2-Clause"
+linkage = [ "static" ]
+recipe = "apotocki/lz4"
+recipe-sha256 = "be555fa193796e5c09f38e073138cacfcc02eb9d99c6661a8b2e77fa82954e7f"
+recipe-source = { commit = "b563a1476899b64d1fba6444d18ff0c6575645ca", git = "https://github.com/otok-dev/recipes", path = "recipes/lz4/1.10/apple" }
+revision = 3
+source = { commit = "ebb370ca83af193212df4dcbadcc5d87bc0de2f0", git = "https://github.com/lz4/lz4", tag = "v1.10.0" }
+variant = "apple"
+version = "1.10.0"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
