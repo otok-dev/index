@@ -1,0 +1,23 @@
+api = 1
+description = "libdeflate, a heavily optimized library of DEFLATE, zlib and gzip compression and decompression of whole buffers."
+format = 1
+keywords = [ "compression", "deflate", "zlib", "gzip" ]
+library = "libdeflate"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-01T16:00:25Z
+recipe = "apotocki/libdeflate"
+recipe-sha256 = "c118a4da16bbcfa7ee170e03991047b4442eee6f9d16aeb63c4670741542429e"
+recipe-source = { commit = "6cc2c4d54a96813db30de370cdf897e777416019", git = "https://github.com/otok-dev/recipes", path = "recipes/libdeflate/1.27/apple" }
+revision = 1
+source = { commit = "d168ceba9e89e6db03f463dfb0b05e1cf5dd2cf3", git = "https://github.com/ebiggers/libdeflate", tag = "v1.27" }
+variant = "apple"
+version = "1.27"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
