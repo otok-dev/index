@@ -1,0 +1,12 @@
+id = "2026-0002"
+recipes = ["apotocki/otok"]
+versions = ["< 0.7"]
+severity = "withdrawn"
+status = "confirmed"
+summary = "otok before 0.7 has known bugs and lacks features the index's recipes use: install 0.7 or newer"
+details = """
+otok 0.6 and older cannot build every recipe of this index (trees and system libraries came later) and carry bugs fixed
+since. A project that delivers otok as a tool moves to a fixed version with `otok update otok`.
+"""
+published = 2026-12-01T12:00:00Z
+updated = 2026-12-01T12:00:00Z
