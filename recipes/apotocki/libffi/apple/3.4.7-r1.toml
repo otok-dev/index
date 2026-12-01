@@ -1,0 +1,22 @@
+api = 1
+description = "libffi, a portable foreign function interface library: calls of functions whose types are known at run time."
+format = 1
+keywords = [ "ffi", "foreign-function-interface", "ctypes" ]
+library = "libffi"
+license = "MIT"
+linkage = [ "static" ]
+published = 2026-12-01T02:20:31Z
+recipe = "apotocki/libffi"
+recipe-sha256 = "318888d3fbc6fd7958742aafc7150ccd2bb43100fb1d0ad10048c3fc961d091f"
+recipe-source = { commit = "da826f2cd7a65fab262ac928c80aefa08f65965b", git = "https://github.com/otok-dev/recipes", path = "recipes/libffi/3.4/apple" }
+revision = 1
+source = { sha256 = "138607dee268bdecf374adf9144c00e839e38541f75f24a1fcf18b78fda48b2d", url = "https://github.com/libffi/libffi/releases/download/v3.4.7/libffi-3.4.7.tar.gz" }
+variant = "apple"
+version = "3.4.7"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
