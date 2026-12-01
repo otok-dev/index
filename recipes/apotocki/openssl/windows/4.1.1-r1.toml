@@ -1,0 +1,28 @@
+api = 1
+description = "OpenSSL (libssl, libcrypto), built from source."
+format = 1
+keywords = [ "tls", "crypto" ]
+library = "openssl"
+license = "Apache-2.0"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/openssl"
+recipe-sha256 = "e819c25c9c8e7fdc784972edccd8aa9c1781237e220a94334fdbe77af5dfb755"
+recipe-source = { commit = "c07e4b14f0cd1a2bc48b3b5e1d18881d4bb8885c", git = "https://github.com/otok-dev/recipes", path = "recipes/openssl/4.1/windows" }
+revision = 1
+source = { commit = "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39", git = "https://github.com/openssl/openssl", tag = "openssl-4.1.1" }
+variant = "windows"
+version = "4.1.1"
+
+[options.no-deprecated]
+default = false
+doc = "Configure with no-deprecated: removes the deprecated APIs."
+type = "bool"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81", when = { environment = [ "linux/clang-cl" ] } }
+nasm = { default-recipe = "apotocki/nasm", version = ">= 2.09", when = { arch = [ "x86_64" ], environment = [ "windows/msvc" ] } }
+perl = { default-recipe = "apotocki/perl", version = ">= 5.30" }
