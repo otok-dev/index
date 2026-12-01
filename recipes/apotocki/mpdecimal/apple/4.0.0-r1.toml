@@ -1,0 +1,21 @@
+api = 1
+description = "libmpdec, a fast arbitrary precision decimal floating point library, the basis of Python's decimal module."
+format = 1
+keywords = [ "decimal", "arithmetic", "ieee-754" ]
+library = "mpdecimal"
+license = "BSD-2-Clause"
+linkage = [ "static" ]
+recipe = "apotocki/mpdecimal"
+recipe-sha256 = "203cfa0785149e2c6b10d42d1fd27fb4e913e25c707ced87ed9afdd0549a6f2e"
+recipe-source = { commit = "da826f2cd7a65fab262ac928c80aefa08f65965b", git = "https://github.com/otok-dev/recipes", path = "recipes/mpdecimal/4.0/apple" }
+revision = 1
+source = { sha256 = "942445c3245b22730fd41a67a7c5c231d11cb1b9936b9c0f76334fb7d0b4468c", url = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.0.tar.gz" }
+variant = "apple"
+version = "4.0.0"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
