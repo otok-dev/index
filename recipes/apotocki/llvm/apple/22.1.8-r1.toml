@@ -1,0 +1,26 @@
+api = 1
+description = "libclang and the clang program of LLVM's release binaries, with Clang's builtin headers."
+format = 1
+keywords = [ "clang", "libclang", "llvm", "cpp", "parser", "tool" ]
+library = "llvm"
+license = "Apache-2.0 WITH LLVM-exception"
+published = 2026-12-01T15:52:30Z
+recipe = "apotocki/llvm"
+recipe-sha256 = "d5499b6101a4819b6c81c209004baaaf4dafb6121ff49a205de4be16d0005931"
+recipe-source = { commit = "6b913296d631281e8ee7c1253692ce1cee20f9bf", git = "https://github.com/otok-dev/recipes", path = "recipes/llvm/22.1/apple" }
+revision = 1
+source = { sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888", url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/llvm-project-22.1.8.src.tar.xz" }
+variant = "apple"
+version = "22.1.8"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "macosx" ]
+
+[tool]
+programs = [ "clang" ]
+
+[[resource]]
+name = "macos_arm64"
+sha256 = "f260f4f7c0d430828a81ae8a3826a1d63fc0963ec2459489308cc23b1f7eab4f"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-macOS-ARM64.tar.xz"
