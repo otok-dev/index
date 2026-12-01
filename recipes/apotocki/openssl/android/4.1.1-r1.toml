@@ -1,0 +1,28 @@
+api = 1
+description = "OpenSSL (libssl, libcrypto), built from source."
+format = 1
+keywords = [ "tls", "crypto" ]
+library = "openssl"
+license = "Apache-2.0"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-01T16:24:49Z
+recipe = "apotocki/openssl"
+recipe-sha256 = "b6d409bef5b32d995b585364f064097a6ef6af09f1def839f08d971c1b45987b"
+recipe-source = { commit = "b16fa5457a92c44d223e31bdcd35384ad4a7d7e9", git = "https://github.com/otok-dev/recipes", path = "recipes/openssl/4.1/android" }
+revision = 1
+source = { commit = "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39", git = "https://github.com/openssl/openssl", tag = "openssl-4.1.1" }
+variant = "android"
+version = "4.1.1"
+
+[options.no-deprecated]
+default = false
+doc = "Configure with no-deprecated: removes the deprecated APIs."
+type = "bool"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+perl = { default-recipe = "apotocki/perl", version = ">= 5.30", when = { environment = [ "linux/ndk", "macos/ndk" ] } }
