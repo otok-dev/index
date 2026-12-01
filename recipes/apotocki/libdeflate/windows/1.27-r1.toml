@@ -1,0 +1,23 @@
+api = 1
+description = "libdeflate, a heavily optimized library of DEFLATE, zlib and gzip compression and decompression of whole buffers."
+format = 1
+keywords = [ "compression", "deflate", "zlib", "gzip" ]
+library = "libdeflate"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-01T16:03:32Z
+recipe = "apotocki/libdeflate"
+recipe-sha256 = "a344a55d95e8f0d3558270dfc78f41e2fecb0e1505953ca722639db614613a31"
+recipe-source = { commit = "c03f8fa18833952476138e63f00ec5484e49cc5c", git = "https://github.com/otok-dev/recipes", path = "recipes/libdeflate/1.27/windows" }
+revision = 1
+source = { commit = "d168ceba9e89e6db03f463dfb0b05e1cf5dd2cf3", git = "https://github.com/ebiggers/libdeflate", tag = "v1.27" }
+variant = "windows"
+version = "1.27"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
