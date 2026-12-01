@@ -1,0 +1,33 @@
+api = 1
+cxx-standard = ">= 17"
+description = "Qt SVG: rendering of SVG 1.2 Tiny files and data (QSvgRenderer, QSvgWidget, QSvgGenerator), and the svg image and icon engine plugins."
+format = 1
+keywords = [ "qt", "svg", "vector", "graphics" ]
+library = "qtsvg"
+license = "(LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only) AND HPND-sell-variant"
+linkage = [ "dynamic" ]
+published = 2026-12-01T23:14:26Z
+recipe = "apotocki/qtsvg"
+recipe-sha256 = "9f0d1e74f64f5cb3890ac446b518d9431959e7b443c5522c34ff9ce6d797fbaa"
+recipe-source = { commit = "da2de5cfe4f0044282c02799802a53378d202a85", git = "https://github.com/otok-dev/recipes", path = "recipes/qtsvg/6.12/linux" }
+revision = 1
+source = { sha256 = "e4ab39534ec97987b1b9b60ef7f4d3253d5912a69f8c713a01753174a4029331", url = "https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtsvg-everywhere-src-6.12.0.tar.xz" }
+variant = "linux"
+version = "6.12.0"
+
+[deps.qtbase]
+default-recipe = "apotocki/qtbase"
+version = "~> 6.12.0"
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+linkage = "static"
+version = ">= 1.2"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.22" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
