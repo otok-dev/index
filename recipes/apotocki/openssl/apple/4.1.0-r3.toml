@@ -1,0 +1,28 @@
+api = 1
+description = "OpenSSL (libssl, libcrypto), built from source."
+format = 1
+keywords = [ "tls", "crypto" ]
+library = "openssl"
+license = "Apache-2.0"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-01T16:13:46Z
+recipe = "apotocki/openssl"
+recipe-sha256 = "158855da211577da5f5ce0aa1d70b41cfb42c3d1ca6ca46c480904356d77fa1c"
+recipe-source = { commit = "6cc2c4d54a96813db30de370cdf897e777416019", git = "https://github.com/otok-dev/recipes", path = "recipes/openssl/4.1/apple" }
+revision = 3
+source = { commit = "2f4e3a5fec05394068cfa7379890ab552483a8a6", git = "https://github.com/openssl/openssl", tag = "openssl-4.1.0" }
+variant = "apple"
+version = "4.1.0"
+
+[options.no-deprecated]
+default = false
+doc = "Configure with no-deprecated: removes the deprecated APIs."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+perl = { default-recipe = "apotocki/perl", version = ">= 5.30" }
