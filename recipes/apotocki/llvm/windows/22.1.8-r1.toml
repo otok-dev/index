@@ -1,0 +1,30 @@
+api = 1
+description = "libclang and the clang program of LLVM's release binaries, with Clang's builtin headers."
+format = 1
+keywords = [ "clang", "libclang", "llvm", "cpp", "parser", "tool" ]
+library = "llvm"
+license = "Apache-2.0 WITH LLVM-exception"
+recipe = "apotocki/llvm"
+recipe-sha256 = "42149114b3fe9eaccae8e2eb28afc9e8ca59e7f476711509b68abadc3d58bf96"
+recipe-source = { commit = "583f45255e43e39d7fce3a9978326aaf081f16a7", git = "https://github.com/otok-dev/recipes", path = "recipes/llvm/22.1/windows" }
+revision = 1
+source = { sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888", url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/llvm-project-22.1.8.src.tar.xz" }
+variant = "windows"
+version = "22.1.8"
+
+[platforms]
+build-on = [ "windows/msvc", "windows/clang-cl" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "clang" ]
+
+[[resource]]
+name = "windows_x86_64"
+sha256 = "d96c2cc1736f4eb7fa43cb9bbdf56d93551a9ae0a9aadb9c99c3c3b2b712a234"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz"
+
+[[resource]]
+name = "windows_arm64"
+sha256 = "de718c58ebbc5f61d58c17b90457fcf42983bc2c4a4aba3e010d108713bfd7f1"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/clang+llvm-22.1.8-aarch64-pc-windows-msvc.tar.xz"
