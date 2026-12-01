@@ -1,0 +1,32 @@
+api = 1
+description = "libclang and the clang program of LLVM's release binaries, with Clang's builtin headers."
+format = 1
+keywords = [ "clang", "libclang", "llvm", "cpp", "parser", "tool" ]
+library = "llvm"
+license = "Apache-2.0 WITH LLVM-exception"
+published = 2026-12-01T16:00:19Z
+recipe = "apotocki/llvm"
+recipe-sha256 = "bb4a714280c5b392769432d7001567130ecd9162ea3ad856c71feeffdd7f7c08"
+recipe-source = { commit = "f9c8f8ec51d937bddd2e86569209288ac75e72d0", git = "https://github.com/otok-dev/recipes", path = "recipes/llvm/22.1/linux" }
+revision = 1
+source = { sha256 = "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888", url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/llvm-project-22.1.8.src.tar.xz" }
+variant = "linux"
+version = "22.1.8"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[tool]
+link = { libraries = [ "z" ] }
+programs = [ "clang" ]
+
+[[resource]]
+name = "linux_x86_64"
+sha256 = "df0e1ecf16caf3489a272a5eea4eec9b0d82878f6477fa309504f918a0006384"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-Linux-X64.tar.xz"
+
+[[resource]]
+name = "linux_arm64"
+sha256 = "805efad2bb91cb4967fa569e0881d10c0f69c04461cf671cccbae19f547acc34"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-Linux-ARM64.tar.xz"
