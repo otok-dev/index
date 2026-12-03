@@ -1,0 +1,24 @@
+api = 1
+description = "Ninja, a small build system with a focus on speed."
+format = 1
+keywords = [ "build", "tool" ]
+library = "ninja"
+license = "Apache-2.0"
+recipe = "apotocki/ninja"
+recipe-sha256 = "8f70574f3bd1aa4f3412343f7aa851962df45de969d87312e969a9921b49b312"
+recipe-source = { commit = "81f6bfc71df7ff88a6f8c1261e9441843c09551f", git = "https://github.com/otok-dev/recipes", path = "recipes/ninja/1.13/linux" }
+revision = 3
+source = { commit = "3441b633c2fe2c494e958780ba0f4227b1327634", git = "https://github.com/ninja-build/ninja", tag = "v1.13.2" }
+variant = "linux"
+version = "1.13.2"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[tool]
+programs = [ "ninja" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.15" }
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
