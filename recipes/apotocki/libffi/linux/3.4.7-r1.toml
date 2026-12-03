@@ -1,0 +1,21 @@
+api = 1
+description = "libffi, a portable foreign function interface library: calls of functions whose types are known at run time."
+format = 1
+keywords = [ "ffi", "foreign-function-interface", "ctypes" ]
+library = "libffi"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/libffi"
+recipe-sha256 = "4814685b4289eda0dfbc45dfa07e23b26d4739927450b32dc20bcf918e4f1c1b"
+recipe-source = { commit = "0112ea08eef8279a5116c749926047426a3e075b", git = "https://github.com/otok-dev/recipes", path = "recipes/libffi/3.4/linux" }
+revision = 1
+source = { sha256 = "138607dee268bdecf374adf9144c00e839e38541f75f24a1fcf18b78fda48b2d", url = "https://github.com/libffi/libffi/releases/download/v3.4.7/libffi-3.4.7.tar.gz" }
+variant = "linux"
+version = "3.4.7"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
