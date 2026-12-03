@@ -1,0 +1,22 @@
+api = 1
+description = "liblzma, the LZMA and XZ compression library of XZ Utils."
+format = 1
+keywords = [ "compression", "lzma", "xz" ]
+library = "lzma"
+license = "0BSD"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/lzma"
+recipe-sha256 = "7204a0266d051c0d0ca922b54882f9b54df62d43ea28a82dbd3d7728ee3c3176"
+recipe-source = { commit = "e244393232d67e49c6f342708c1f92f5ed02b0fd", git = "https://github.com/otok-dev/recipes", path = "recipes/lzma/5.8/windows" }
+revision = 1
+source = { commit = "4ff438ec456af147cd881dc2e168c7d555ef5b51", git = "https://github.com/tukaani-project/xz", tag = "v5.8.5" }
+variant = "windows"
+version = "5.8.5"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
