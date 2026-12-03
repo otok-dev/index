@@ -1,0 +1,28 @@
+api = 1
+description = "flex, the fast lexical analyzer generator, built from source."
+format = 1
+keywords = [ "lexer", "parser", "generator", "tool" ]
+library = "flex"
+license = "BSD-3-Clause-flex AND GPL-3.0-or-later"
+published = 2026-12-03T21:57:09Z
+recipe = "apotocki/flex"
+recipe-sha256 = "110a673693772da3290f54470dfd8276419e2ef3488da01f2e4b1f077c39dee6"
+recipe-source = { commit = "481f13428d9ba10d9257fe828ecee1100f0291d7", git = "https://github.com/otok-dev/recipes", path = "recipes/flex/2.7/apple" }
+revision = 1
+source = { sha256 = "662a46fe197e40ce32b88ee562f06e407237b6c45c3b8650008c3d0326be3aa3", url = "https://github.com/westes/flex/releases/download/v2.7.15/flex-2.7.15.tar.gz" }
+variant = "apple"
+version = "2.7.15"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "macosx" ]
+
+[tool]
+programs = [ "flex" ]
+
+[tool-deps.m4]
+default-recipe = "apotocki/m4"
+version = ">= 1.4.6"
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
