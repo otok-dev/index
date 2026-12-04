@@ -1,0 +1,80 @@
+api = 1
+description = "Python, the interpreter, built from source for the build machine (or prebuilt by python-build-standalone)."
+format = 1
+keywords = [ "python", "interpreter", "tool" ]
+library = "python"
+license = "PSF-2.0"
+recipe = "apotocki/python"
+recipe-sha256 = "59742543baf5f165542bb25829742471e3aebda984debc7d5398fff9cf8e72d4"
+recipe-source = { commit = "d2ed77c304dc1c9f6948c79a171e7ee6219eba20", git = "https://github.com/otok-dev/recipes", path = "recipes/python/3.12/apple" }
+revision = 1
+source = { sha256 = "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c", url = "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz" }
+variant = "apple"
+version = "3.12.16"
+
+[deps.bzip2]
+default-recipe = "apotocki/bzip2"
+linkage = "static"
+version = ">= 1.0.6"
+when = { not = { option = "prebuilt" } }
+
+[deps.libffi]
+default-recipe = "apotocki/libffi"
+linkage = "static"
+version = ">= 3.3"
+when = { not = { option = "prebuilt" } }
+
+[deps.lzma]
+default-recipe = "apotocki/lzma"
+linkage = "static"
+version = ">= 5.2"
+when = { not = { option = "prebuilt" } }
+
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+linkage = "static"
+version = "~> 3.0"
+when = { not = { option = "prebuilt" } }
+
+[deps.sqlite]
+default-recipe = "apotocki/sqlite"
+linkage = "static"
+requires-options = { extensions = true, fts5 = true, math = true, rtree = true }
+version = ">= 3.15.2"
+when = { not = { option = "prebuilt" } }
+
+[deps.tcl-tk]
+default-recipe = "apotocki/tcl-tk"
+linkage = "dynamic"
+version = "~> 8.6"
+when = { option = "tkinter" }
+
+[options.prebuilt]
+default = false
+doc = "The install_only build of python-build-standalone for the build machine instead of a build from source: minutes less, and Tcl/Tk with it."
+type = "bool"
+
+[options.tkinter]
+default = false
+doc = "Builds _tkinter with Tcl/Tk 8.6 (Aqua) of otok's recipe and puts Tcl's and Tk's script libraries beside it (a build from source; the prebuilt build has tkinter anyway)."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "macosx" ]
+
+[tool]
+programs = [ "python" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+
+[[resource]]
+name = "prebuilt_arm64"
+sha256 = "e956e60bc9465d577ef8062059aa05cd3a2665b4b8678a2ed24e432368330b8f"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-apple-darwin-install_only.tar.gz"
+
+[[resource]]
+name = "prebuilt_x86_64"
+sha256 = "83f2922437e6d546d0fcdb8c11f150a8e52787e8d9ea8651b1974e20908eb1bc"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-apple-darwin-install_only.tar.gz"
