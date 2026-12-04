@@ -1,0 +1,46 @@
+api = 1
+description = "CPython 3.14 as a library for an iOS app: libpython and the standard library, from its sources."
+format = 1
+keywords = [ "python", "interpreter", "embedding", "ios" ]
+library = "python-embed"
+license = "PSF-2.0"
+linkage = [ "dynamic" ]
+recipe = "apotocki/python-embed"
+recipe-sha256 = "7eae2b4462f6d01cfc6fdcec61258bb0f4a8ca602ba5f00adce94d25462176ae"
+recipe-source = { commit = "70eddb1a6d069b014120365234476710ad3ff7c0", git = "https://github.com/otok-dev/recipes", path = "recipes/python-embed/3.14/apple" }
+revision = 3
+source = { sha256 = "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032", url = "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz" }
+variant = "apple"
+version = "3.14.10"
+
+[deps.bzip2]
+default-recipe = "apotocki/bzip2"
+version = "~> 1.0"
+
+[deps.libffi]
+default-recipe = "apotocki/libffi"
+version = "~> 3.4"
+
+[deps.lzma]
+default-recipe = "apotocki/lzma"
+version = "~> 5.8"
+
+[deps.mpdecimal]
+default-recipe = "apotocki/mpdecimal"
+version = "~> 4.0"
+
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+version = "~> 3.5.9"
+
+[deps.zstd]
+default-recipe = "apotocki/zstd"
+version = "~> 1.5"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+python = { default-recipe = "apotocki/python", version = "~> 3.14.10" }
