@@ -1,0 +1,83 @@
+api = 1
+description = "Python, the interpreter, built from source for the build machine (or prebuilt by python-build-standalone)."
+format = 1
+keywords = [ "python", "interpreter", "tool" ]
+library = "python"
+license = "PSF-2.0"
+recipe = "apotocki/python"
+recipe-sha256 = "fc04890e7c15a5c93f63da67f24b4d09ebbf236f9d0084ab6d728209674d9b59"
+recipe-source = { commit = "d2ed77c304dc1c9f6948c79a171e7ee6219eba20", git = "https://github.com/otok-dev/recipes", path = "recipes/python/3.12/windows" }
+revision = 1
+source = { sha256 = "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c", url = "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tar.xz" }
+variant = "windows"
+version = "3.12.16"
+
+[deps.bzip2]
+default-recipe = "apotocki/bzip2"
+linkage = "static"
+version = ">= 1.0.6"
+when = { not = { option = "prebuilt" } }
+
+[deps.libffi]
+default-recipe = "apotocki/libffi"
+linkage = "static"
+version = ">= 3.3"
+when = { not = { option = "prebuilt" } }
+
+[deps.lzma]
+default-recipe = "apotocki/lzma"
+linkage = "static"
+version = ">= 5.2"
+when = { not = { option = "prebuilt" } }
+
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+linkage = "static"
+version = "~> 3.0"
+when = { not = { option = "prebuilt" } }
+
+[deps.sqlite]
+default-recipe = "apotocki/sqlite"
+linkage = "static"
+requires-options = { extensions = true, fts5 = true, math = true, rtree = true }
+version = ">= 3.15.2"
+when = { not = { option = "prebuilt" } }
+
+[deps.tcl-tk]
+default-recipe = "apotocki/tcl-tk"
+linkage = "dynamic"
+version = "~> 8.6"
+when = { option = "tkinter" }
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+linkage = "static"
+version = ">= 1.2"
+when = { not = { option = "prebuilt" } }
+
+[options.prebuilt]
+default = false
+doc = "The install_only build of python-build-standalone for the build machine instead of a build from source: no compiler, minutes less, and Tcl/Tk with it."
+type = "bool"
+
+[options.tkinter]
+default = false
+doc = "Builds _tkinter with Tcl/Tk 8.6 of otok's recipe and puts Tcl's and Tk's script libraries beside it (a build from source; the prebuilt build has tkinter anyway)."
+type = "bool"
+
+[platforms]
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "python" ]
+
+[[resource]]
+name = "prebuilt_x86_64"
+sha256 = "e23fe5b16926de1d81661b1a97352e89fb167549c55a6825796ccd0f32ec7f1b"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-pc-windows-msvc-install_only.tar.gz"
+
+[[resource]]
+name = "prebuilt_arm64"
+sha256 = "7122bf62a0cf601527ba62e19ca715d64db86b269765da23937e9ac7f968f39c"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-aarch64-pc-windows-msvc-install_only.tar.gz"
