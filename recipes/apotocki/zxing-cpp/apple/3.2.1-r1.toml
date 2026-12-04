@@ -1,0 +1,28 @@
+api = 1
+cxx-standard = ">= 20"
+description = "zxing-cpp, a barcode reader and writer for linear and matrix formats: QR Code, Micro QR, rMQR, Aztec, DataMatrix, PDF417, MaxiCode, EAN/UPC, Code 39/93/128, ITF, Codabar, DataBar and others."
+format = 1
+keywords = [ "barcode", "qrcode", "scanner", "zxing" ]
+library = "zxing-cpp"
+license = "Apache-2.0 AND BSD-3-Clause AND CC0-1.0"
+linkage = [ "static" ]
+recipe = "apotocki/zxing-cpp"
+recipe-sha256 = "c88d1e4031a83f4aa8ea142a04dd550671e69342d6887c74b82c5903fe8fb220"
+recipe-source = { commit = "9e116ee627730e58ca1742a656819aa73d4e7718", git = "https://github.com/otok-dev/recipes", path = "recipes/zxing-cpp/3.2/apple" }
+revision = 1
+source = { commit = "f2eb9fdb58d06d0297f6ef739e24dc6253d34f07", git = "https://github.com/zxing-cpp/zxing-cpp", submodules = true, tag = "v3.2.1" }
+variant = "apple"
+version = "3.2.1"
+
+[options.writers]
+default = false
+doc = "The writer of the new backend (ZXING_WRITERS = NEW: CreateBarcode.h, WriteBarcode.h), built from the bundled libzint into the ZXing library."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.16" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
