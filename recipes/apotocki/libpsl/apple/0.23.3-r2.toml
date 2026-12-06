@@ -1,0 +1,23 @@
+api = 1
+description = "libpsl, a C library to handle the Public Suffix List."
+format = 1
+keywords = [ "publicsuffix", "cookies", "domain" ]
+library = "libpsl"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/libpsl"
+recipe-sha256 = "45cde084fa78b4ca1eaeb095e8e357c60307274a65a1ca0fa96df589701115e3"
+recipe-source = { commit = "bdf154d3322732ea71c6a7d823e4ceb77438118a", git = "https://github.com/otok-dev/recipes", path = "recipes/libpsl/0.23/apple" }
+revision = 2
+source = { sha256 = "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be", url = "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz" }
+variant = "apple"
+version = "0.23.3"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+meson = { default-recipe = "apotocki/meson", version = ">= 1.3" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+python = { default-recipe = "apotocki/python", version = ">= 3.8" }
