@@ -1,0 +1,33 @@
+api = 1
+description = "Tcl, the scripting language, and Tk, its GUI toolkit: tclsh, wish, their libraries and script libraries."
+format = 1
+keywords = [ "tcl", "tk", "gui", "scripting", "tkinter" ]
+library = "tcl-tk"
+license = "TCL"
+linkage = [ "dynamic" ]
+published = 2026-12-06T23:19:37Z
+recipe = "apotocki/tcl-tk"
+recipe-sha256 = "f67feb14c89db112275e3f2108e6a86f89b52139153ada20cce10c4313be5de8"
+recipe-source = { commit = "bdf154d3322732ea71c6a7d823e4ceb77438118a", git = "https://github.com/otok-dev/recipes", path = "recipes/tcl-tk/8.6/linux" }
+revision = 2
+source = { sha256 = "14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e", url = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tcl8.6.18-src.tar.gz" }
+variant = "linux"
+version = "8.6.18"
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+linkage = "static"
+version = ">= 1.2"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+pkg-config = { default-recipe = "apotocki/pkgconf", version = ">= 1" }
+
+[[resource]]
+name = "tk"
+sha256 = "95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
+url = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tk8.6.18-src.tar.gz"
