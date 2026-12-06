@@ -1,0 +1,23 @@
+api = 1
+description = "GNU Make, built from source."
+format = 1
+keywords = [ "build", "tool" ]
+library = "make"
+license = "GPL-3.0-or-later"
+recipe = "apotocki/make"
+recipe-sha256 = "83736373ede29380f4cdce44c46b77cd3343c382c4302ae03adadf62986d8ea2"
+recipe-source = { commit = "931e1f61dfea5be2252ce10c37cbee0a2e4352ff", git = "https://github.com/otok-dev/recipes", path = "recipes/make/4.4/apple" }
+revision = 3
+source = { mirrors = [ "https://ftpmirror.gnu.org/gnu/make/make-4.4.1.tar.gz" ], sha256 = "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3", url = "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz" }
+variant = "apple"
+version = "4.4.1"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "macosx" ]
+
+[tool]
+programs = [ "make" ]
+
+[toolchains]
+make = false
