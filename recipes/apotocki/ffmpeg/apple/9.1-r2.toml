@@ -1,0 +1,35 @@
+api = 1
+c-standard = ">= 11"
+description = "FFmpeg's libraries (avutil, avcodec, avformat, avfilter, swscale, swresample) under the LGPL."
+format = 1
+keywords = [ "video", "audio", "codec", "multimedia", "ffmpeg" ]
+library = "ffmpeg"
+license = "LGPL-2.1-or-later"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/ffmpeg"
+recipe-sha256 = "34a835951ddc4af432600315550773f5f8c0f91244c7e6b2fd355b7565497194"
+recipe-source = { commit = "931e1f61dfea5be2252ce10c37cbee0a2e4352ff", git = "https://github.com/otok-dev/recipes", path = "recipes/ffmpeg/9.1/apple" }
+revision = 2
+source = { commit = "74e4393595cf2b5857f0da925c4e0dd74ea306e5", git = "https://github.com/FFmpeg/FFmpeg", tag = "n9.1" }
+variant = "apple"
+version = "9.1"
+
+[deps.dav1d]
+default-recipe = "apotocki/dav1d"
+version = ">= 1.0"
+when = { option = "dav1d" }
+
+[options.dav1d]
+default = true
+doc = "AV1 decoding with dav1d (the decoder libdav1d), much faster than FFmpeg's own AV1 decoder."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "xros", "xrossim" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+nasm = { default-recipe = "apotocki/nasm", version = ">= 2.13", when = { arch = [ "x86_64" ] } }
+perl = false
+pkg-config = { default-recipe = "apotocki/pkgconf", version = ">= 1" }
