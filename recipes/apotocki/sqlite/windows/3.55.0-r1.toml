@@ -1,0 +1,47 @@
+api = 1
+description = "SQLite, a self-contained SQL database engine."
+format = 1
+keywords = [ "database", "sql", "sqlite" ]
+library = "sqlite"
+license = "blessing"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/sqlite"
+recipe-sha256 = "8d9dfb34785208cb407a63bc458960e7d430f232081612253f15781dcebcdbf9"
+recipe-source = { commit = "e46cff6db575fb36826c94d045147027fc2f08a8", git = "https://github.com/otok-dev/recipes", path = "recipes/sqlite/3.55/windows" }
+revision = 1
+source = { sha256 = "c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782", url = "https://sqlite.org/2026/sqlite-amalgamation-3550000.zip" }
+variant = "windows"
+version = "3.55.0"
+
+[options.column-metadata]
+default = false
+doc = "The column metadata API (sqlite3_column_table_name and the like)."
+type = "bool"
+
+[options.extensions]
+default = false
+doc = "Loadable extensions (sqlite3_load_extension); without them the library needs no dynamic loader."
+type = "bool"
+
+[options.fts5]
+default = true
+doc = "Full-text search, the FTS5 module."
+type = "bool"
+
+[options.math]
+default = true
+doc = "The SQL math functions (sin, log, ceil and the like)."
+type = "bool"
+
+[options.rtree]
+default = true
+doc = "The R*Tree and Geopoly modules."
+type = "bool"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
