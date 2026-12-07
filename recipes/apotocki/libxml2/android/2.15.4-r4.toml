@@ -1,0 +1,30 @@
+api = 1
+description = "libxml2, the XML C parser and toolkit of GNOME."
+format = 1
+keywords = [ "xml", "html", "xpath", "parser" ]
+library = "libxml2"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-07T00:15:25Z
+recipe = "apotocki/libxml2"
+recipe-sha256 = "297677f5c79c62bfde2981dc6f0d1805ddf8e1d770c3181314cc7e4aa75a9dfc"
+recipe-source = { commit = "931e1f61dfea5be2252ce10c37cbee0a2e4352ff", git = "https://github.com/otok-dev/recipes", path = "recipes/libxml2/2.15/android" }
+revision = 4
+source = { sha256 = "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821", url = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz" }
+variant = "android"
+version = "2.15.4"
+
+[options.zlib]
+additive = true
+default = false
+doc = "Reading and writing gzip-compressed documents, with zlib."
+type = "bool"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+pkg-config = false
