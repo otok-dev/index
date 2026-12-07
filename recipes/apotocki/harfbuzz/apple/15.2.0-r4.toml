@@ -1,0 +1,36 @@
+api = 1
+description = "HarfBuzz, the text shaping engine: Unicode text and an OpenType font in, positioned glyphs out; and its font subsetter."
+format = 1
+keywords = [ "text", "shaping", "font", "opentype", "unicode" ]
+library = "harfbuzz"
+license = "MIT-Modern-Variant AND MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-07T00:36:33Z
+recipe = "apotocki/harfbuzz"
+recipe-sha256 = "642ad2f775fb3196508ee9456d14ba6935f5f7fc6c1488a2d0dfb846c505c81c"
+recipe-source = { commit = "931e1f61dfea5be2252ce10c37cbee0a2e4352ff", git = "https://github.com/otok-dev/recipes", path = "recipes/harfbuzz/15.2/apple" }
+revision = 4
+source = { commit = "ed51d202cfd0c29372d3ee056eb0dc715688a410", git = "https://github.com/harfbuzz/harfbuzz.git", tag = "15.2.0" }
+variant = "apple"
+version = "15.2.0"
+
+[options.coretext]
+additive = true
+default = false
+doc = "The CoreText shaper and font functions, and hb-coretext.h."
+type = "bool"
+
+[options.raster]
+additive = true
+default = false
+doc = "libharfbuzz-raster and hb-raster.h, HarfBuzz's rasterizer of glyphs into 8-bit masks (hb_raster_draw_*), which OpenCV's putText draws with."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+meson = { default-recipe = "apotocki/meson", version = ">= 1.2" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+python = { default-recipe = "apotocki/python", version = ">= 3.8" }
