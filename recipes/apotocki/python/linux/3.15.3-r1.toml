@@ -1,0 +1,41 @@
+api = 1
+description = "Python, the interpreter, prebuilt for the build machine."
+format = 1
+keywords = [ "python", "interpreter", "tool" ]
+library = "python"
+license = "PSF-2.0"
+published = 2026-12-09T15:36:49Z
+recipe = "apotocki/python"
+recipe-sha256 = "1fcc50412119b267913470f030b068ef8c218c9ce34affbdbb593c753bd7735f"
+recipe-source = { commit = "358bb69c376b66559778db2e724e315be1b84e81", git = "https://github.com/otok-dev/recipes", path = "recipes/python/3.15/linux" }
+revision = 1
+source = { sha256 = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8", url = "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz" }
+variant = "linux"
+version = "3.15.3"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[tool]
+programs = [ "python" ]
+
+[[resource]]
+name = "linux_x86_64"
+sha256 = "aa9a9d591b566a524547a894752c152762b2d91dc02a3e0096a5d1fd9efa69d6"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-x86_64-unknown-linux-gnu-install_only.tar.gz"
+
+[[resource]]
+name = "linux_arm64"
+sha256 = "c35f99d7b67efd4d1c76d610f0d72752bcd42d6f00bf59d141b3118e0dc270f7"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-aarch64-unknown-linux-gnu-install_only.tar.gz"
+
+[[resource]]
+name = "linux_x86_64_musl"
+sha256 = "756afaffacca4353c5ed08b40334aadc0ac6b90c2d1a2dabd9c2c27cdb84e795"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-x86_64-unknown-linux-musl-install_only.tar.gz"
+
+[[resource]]
+name = "linux_arm64_musl"
+sha256 = "b30180884c1f98f7380531f8470132f51d399fbd34a592d868a1c3596a20306e"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3%2B20261208-aarch64-unknown-linux-musl-install_only.tar.gz"
