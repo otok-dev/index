@@ -1,0 +1,30 @@
+api = 1
+description = "Python, the interpreter, prebuilt for the build machine: python.org's embeddable package on Windows."
+format = 1
+keywords = [ "python", "interpreter", "tool" ]
+library = "python"
+license = "PSF-2.0"
+recipe = "apotocki/python"
+recipe-sha256 = "c9c39bf2941d7b9b0975c84d1ef154bc6465e81a2dd9005bece09d6674fe38e8"
+recipe-source = { commit = "a4e47dc3db8562b277939b5e6616290466ac391f", git = "https://github.com/otok-dev/recipes", path = "recipes/python/3.14/windows" }
+revision = 1
+source = { sha256 = "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335", url = "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz" }
+variant = "windows"
+version = "3.14.11"
+
+[platforms]
+build-on = [ "windows/msvc", "windows/clang-cl" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "python" ]
+
+[[resource]]
+name = "windows_x86_64"
+sha256 = "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
+url = "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip"
+
+[[resource]]
+name = "windows_arm64"
+sha256 = "e3468b4af2bec7dd6390a271f347213b1a18658b0bf33a9d2b73554a2fba536e"
+url = "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-arm64.zip"
