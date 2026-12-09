@@ -1,0 +1,30 @@
+api = 1
+description = "Python, the interpreter, prebuilt for the build machine: python.org's embeddable package on Windows."
+format = 1
+keywords = [ "python", "interpreter", "tool" ]
+library = "python"
+license = "PSF-2.0"
+recipe = "apotocki/python"
+recipe-sha256 = "0de54fe13628f7f14416164702b9186d52c22ad7c5dcd3df56271672c68f6c2e"
+recipe-source = { commit = "a8b83232e925ae72cc655c6e90aae056c9550a18", git = "https://github.com/otok-dev/recipes", path = "recipes/python/3.15/windows" }
+revision = 1
+source = { sha256 = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8", url = "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz" }
+variant = "windows"
+version = "3.15.3"
+
+[platforms]
+build-on = [ "windows/msvc", "windows/clang-cl" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "python" ]
+
+[[resource]]
+name = "windows_x86_64"
+sha256 = "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
+url = "https://www.python.org/ftp/python/3.15.3/python-3.15.3-embed-amd64.zip"
+
+[[resource]]
+name = "windows_arm64"
+sha256 = "6f31ac98574250e30522ca0e09fce5b1489ac89857b84091c0ec7955afee87d2"
+url = "https://www.python.org/ftp/python/3.15.3/python-3.15.3-embed-arm64.zip"
