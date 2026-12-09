@@ -1,0 +1,124 @@
+api = 1
+description = "libcurl, the multiprotocol file transfer library."
+format = 1
+keywords = [ "http", "https", "ftp", "network", "transfer", "url" ]
+library = "curl"
+license = "curl"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/curl"
+recipe-sha256 = "858361f7f9c5a52ff7b2e75d316aab002cbf63ce4722744f3ab59965ac0691a7"
+recipe-source = { commit = "893535de331cdd6520ef40ef66e12c9f0f709093", git = "https://github.com/otok-dev/recipes", path = "recipes/curl/8.24/linux" }
+revision = 1
+source = { sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174", url = "https://curl.se/download/curl-8.24.0.tar.xz" }
+variant = "linux"
+version = "8.24.0"
+
+[deps.brotli]
+default-recipe = "apotocki/brotli"
+version = ">= 1.0"
+when = { option = "brotli" }
+
+[deps.libidn2]
+default-recipe = "apotocki/libidn2"
+version = ">= 2.0"
+when = { option = "idn" }
+
+[deps.libpsl]
+default-recipe = "apotocki/libpsl"
+version = ">= 0.20"
+when = { option = "psl" }
+
+[deps.libssh2]
+default-recipe = "apotocki/libssh2"
+version = ">= 1.11"
+when = { option = "ssh" }
+
+[deps.mbedtls]
+default-recipe = "apotocki/mbedtls"
+version = ">= 4.0"
+when = { is = "mbedtls", option = "tls" }
+
+[deps.nghttp2]
+default-recipe = "apotocki/nghttp2"
+version = ">= 1.0"
+when = { option = "http2" }
+
+[deps.nghttp3]
+default-recipe = "apotocki/nghttp3"
+version = ">= 1.0"
+when = { option = "http3" }
+
+[deps.ngtcp2]
+default-recipe = "apotocki/ngtcp2"
+version = ">= 1.12"
+when = { option = "http3" }
+
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+version = ">= 3.0"
+when = { is = "openssl", option = "tls" }
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+version = ">= 1.2"
+
+[deps.zstd]
+default-recipe = "apotocki/zstd"
+version = ">= 1.4"
+when = { option = "zstd" }
+
+[options.brotli]
+additive = true
+default = false
+doc = "Content-Encoding: br, with Brotli."
+type = "bool"
+
+[options.http2]
+additive = true
+default = false
+doc = "HTTP/2, with nghttp2."
+type = "bool"
+
+[options.http3]
+additive = true
+default = false
+doc = "HTTP/3 over QUIC, with ngtcp2 and nghttp3. Needs tls = openssl, OpenSSL 3.5 or later (its QUIC API)."
+type = "bool"
+
+[options.idn]
+additive = true
+default = false
+doc = "Internationalized domain names, with libidn2."
+type = "bool"
+
+[options.psl]
+additive = true
+default = false
+doc = "The Public Suffix List, with libpsl: cookies are refused for domains that are public suffixes (co.uk)."
+type = "bool"
+
+[options.ssh]
+default = false
+doc = "SFTP and SCP with libssh2, which uses OpenSSL (OpenSSL is then linked whatever `tls` is)."
+type = "bool"
+
+[options.tls]
+default = "mbedtls"
+doc = "The TLS library: Mbed TLS or OpenSSL (the consumer gives the certificates: CURLOPT_CAINFO, CURLOPT_CAPATH or CURLOPT_CAINFO_BLOB) or none (no HTTPS)."
+type = "enum"
+values = [ "mbedtls", "openssl", "none" ]
+
+[options.zstd]
+additive = true
+default = false
+doc = "Content-Encoding: zstd, with Zstandard."
+type = "bool"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+perl = false
