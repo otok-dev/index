@@ -1,0 +1,28 @@
+api = 1
+cxx-standard = ">= 20"
+description = "zxing-cpp, a barcode reader and writer for linear and matrix formats: QR Code, Micro QR, rMQR, Aztec, DataMatrix, PDF417, MaxiCode, EAN/UPC, Code 39/93/128, ITF, Codabar, DataBar and others."
+format = 1
+keywords = [ "barcode", "qrcode", "scanner", "zxing" ]
+library = "zxing-cpp"
+license = "Apache-2.0 AND BSD-3-Clause AND CC0-1.0"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/zxing-cpp"
+recipe-sha256 = "d249b68880565d3757bfe7ec21b807a704a2665df6ecb54a862f6ca554924ae0"
+recipe-source = { commit = "d265f6bbd5484e2a11bbdeacf77a44e5f3615b69", git = "https://github.com/otok-dev/recipes", path = "recipes/zxing-cpp/3.2/linux" }
+revision = 1
+source = { commit = "16f1d281f280700abb73ea14b16f6af197a98a09", git = "https://github.com/zxing-cpp/zxing-cpp", submodules = true, tag = "v3.2.2" }
+variant = "linux"
+version = "3.2.2"
+
+[options.writers]
+default = false
+doc = "The writer of the new backend (ZXING_WRITERS = NEW: CreateBarcode.h, WriteBarcode.h), built from the bundled libzint into the ZXing library."
+type = "bool"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.16" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
