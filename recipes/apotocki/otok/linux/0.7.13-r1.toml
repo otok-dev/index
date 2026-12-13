@@ -1,0 +1,84 @@
+api = 1
+cxx-standard = ">= 23"
+description = "otok, the dependency manager that builds native libraries from source, built by otok."
+format = 1
+keywords = [ "package-manager", "build", "dependencies" ]
+library = "otok"
+license = "GPL-3.0-only WITH AdditionRef-otok-output-exception"
+published = 2026-12-13T20:57:56Z
+recipe = "apotocki/otok"
+recipe-sha256 = "6f24fdd5cac5d1774f4e14c0cbc585a60811a186b8ec5afa93a46643eb0a548c"
+recipe-source = { commit = "69d0b7940e50a0dd934f5a4567caf3f022d43494", git = "https://github.com/otok-dev/recipes", path = "recipes/otok/0.7/linux" }
+revision = 1
+source = { sha256 = "f9fcc264e74c19a8c8e72174fb562ac6c249767fe8891dc436f6b34e6cd189e8", url = "https://github.com/otok-dev/otok/releases/download/v0.7.13/otok-0.7.13.tar.gz" }
+variant = "linux"
+version = "0.7.13"
+
+[deps.bzip2]
+default-recipe = "apotocki/bzip2"
+version = ">= 1.0"
+
+[deps.curl]
+default-recipe = "apotocki/curl"
+version = ">= 8.0"
+
+[deps.inja]
+default-recipe = "apotocki/inja"
+version = ">= 3.4"
+
+[deps.libacl]
+default-recipe = "apotocki/libacl"
+version = ">= 2.3"
+
+[deps.libarchive]
+default-recipe = "apotocki/libarchive"
+requires-options = { bzip2 = true, lzma = true, zlib = true, zstd = true }
+version = ">= 3.7"
+
+[deps.libxml2]
+default-recipe = "apotocki/libxml2"
+version = ">= 2.9"
+
+[deps.lz4]
+default-recipe = "apotocki/lz4"
+version = ">= 1.7"
+
+[deps.lzma]
+default-recipe = "apotocki/lzma"
+version = ">= 5.0"
+
+[deps.mbedtls]
+default-recipe = "apotocki/mbedtls"
+version = ">= 4.0"
+
+[deps.nlohmann-json]
+default-recipe = "apotocki/nlohmann-json"
+version = ">= 3.11"
+
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+version = ">= 3.0"
+
+[deps.tomlplusplus]
+default-recipe = "apotocki/tomlplusplus"
+requires-options = { compiled = true }
+version = ">= 3.4"
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+version = ">= 1.2"
+
+[deps.zstd]
+default-recipe = "apotocki/zstd"
+version = ">= 1.4"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[tool]
+programs = [ "otok" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.25" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
