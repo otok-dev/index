@@ -1,0 +1,47 @@
+api = 1
+description = "PCRE2, Perl-compatible regular expressions: pattern matching with the syntax and semantics of Perl 5, and a JIT compiler."
+format = 1
+keywords = [ "regex", "regular-expressions", "pcre" ]
+library = "pcre2"
+license = "BSD-3-Clause WITH PCRE2-exception"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-15T18:08:59Z
+recipe = "apotocki/pcre2"
+recipe-sha256 = "1d51c8e028cd3f94f89721e75514d4f0cd6ddb300e015bf58c1aef3a111be1ec"
+recipe-source = { commit = "ed246b77ce071b9b9140b0a4ee97eed1dfaa7373", git = "https://github.com/otok-dev/recipes", path = "recipes/pcre2/10/linux" }
+revision = 1
+source = { sha256 = "7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d", url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2" }
+variant = "linux"
+version = "10.50"
+
+[options.jit]
+additive = true
+default = true
+doc = "The JIT compiler (pcre2_jit_compile), much faster matching on the architectures it supports (x86_64, arm64 and others)."
+type = "bool"
+
+[options.pcre2-16]
+additive = true
+default = false
+doc = "The 16-bit library, libpcre2-16, for UTF-16 and 16-bit code units (product PCRE2_16)."
+type = "bool"
+
+[options.pcre2-32]
+additive = true
+default = false
+doc = "The 32-bit library, libpcre2-32, for UTF-32 and 32-bit code units (product PCRE2_32)."
+type = "bool"
+
+[options.posix]
+additive = true
+default = false
+doc = "The POSIX wrapper, libpcre2-posix, regcomp and regexec over the 8-bit library (product PCRE2_POSIX)."
+type = "bool"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
