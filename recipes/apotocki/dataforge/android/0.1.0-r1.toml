@@ -1,0 +1,18 @@
+api = 1
+cxx-standard = ">= 20"
+description = "DataForge: declarative, composable C++20 data-transformation pipelines: encodings, compression, ciphers, hashes, public-key cryptography, Unicode."
+format = 1
+keywords = [ "encoding", "compression", "cryptography", "hash", "unicode", "base64", "pipeline", "header-only" ]
+library = "dataforge"
+license = "BSL-1.0"
+recipe = "apotocki/dataforge"
+recipe-sha256 = "ceaf66bd7dfd4d1c467edb29d3f9efdf77db09669df74ba3bd784982e7926331"
+recipe-source = { commit = "ec62c2ad20e3c372fdd145d207ea759c5a05a422", git = "https://github.com/apotocki/dataforge", path = "recipe/android" }
+revision = 1
+source = { commit = "cfa5b5011fb13dc7a581cd8fac596b107ab90c5b", git = "https://github.com/apotocki/dataforge" }
+variant = "android"
+version = "0.1.0"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
