@@ -1,0 +1,19 @@
+api = 1
+cxx-standard = ">= 20"
+description = "DataForge: declarative, composable C++20 data-transformation pipelines: encodings, compression, ciphers, hashes, public-key cryptography, Unicode."
+format = 1
+keywords = [ "encoding", "compression", "cryptography", "hash", "unicode", "base64", "pipeline", "header-only" ]
+library = "dataforge"
+license = "BSL-1.0"
+published = 2026-12-16T19:19:36Z
+recipe = "apotocki/dataforge"
+recipe-sha256 = "8cc47876e6f5e98f2ecbd2f5deb8b1b4be05a456fa0216ab8eb1ab98c1aee6d0"
+recipe-source = { commit = "841a53f1f462681e70992edad25c62d0dea1323a", git = "https://github.com/apotocki/dataforge", path = "recipe/apple" }
+revision = 1
+source = { commit = "5f84c7139763d7e3371689227d94f3c7ebc33f69", git = "https://github.com/apotocki/dataforge" }
+variant = "apple"
+version = "0.1.2"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
