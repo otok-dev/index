@@ -1,0 +1,24 @@
+api = 1
+cxx-standard = ">= 23"
+description = "numetron: compile-time and runtime arbitrary-precision integers and decimals (C++23), with x86-64 assembly kernels on Windows and Linux."
+format = 1
+keywords = [ "bignum", "arbitrary-precision", "integer", "decimal" ]
+library = "numetron"
+license = "MIT AND BSL-1.0"
+linkage = [ "static" ]
+published = 2026-12-16T12:30:03Z
+recipe = "apotocki/numetron"
+recipe-sha256 = "a9cda743e976f80a78d4c89650ac0e38d926a8527ec54fda548263e09dcb777e"
+recipe-source = { commit = "1f85f8a8dbdf08ab5730ce9227276ce208de1f43", git = "https://github.com/apotocki/numetron", path = "recipe/apple" }
+revision = 1
+source = { commit = "0e253fa83fd10e796241003b81ad71b0e3b9ae2a", git = "https://github.com/apotocki/numetron" }
+variant = "apple"
+version = "0.1.1"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
