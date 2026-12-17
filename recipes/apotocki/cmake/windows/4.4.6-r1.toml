@@ -1,0 +1,31 @@
+api = 1
+description = "CMake, the cross-platform build system generator, as Kitware releases it."
+format = 1
+keywords = [ "build", "tool" ]
+library = "cmake"
+license = "BSD-3-Clause"
+published = 2026-12-17T17:08:56Z
+recipe = "apotocki/cmake"
+recipe-sha256 = "fb1b5222dc594584b0c43859a1e48bcbe3e16795f509f327a25f22f7f3735f41"
+recipe-source = { commit = "6c7922dd25403ca31bef09b7d1eea3138a66d166", git = "https://github.com/otok-dev/recipes", path = "recipes/cmake/4.4/windows" }
+revision = 1
+source = { sha256 = "814609883f3d57633ab53defef863f2fcee85ecf6a5f8fe09017dbabe24e102d", url = "https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6.tar.gz" }
+variant = "windows"
+version = "4.4.6"
+
+[platforms]
+build-on = [ "windows/msvc", "windows/clang-cl" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "cmake", "ctest", "cpack" ]
+
+[[resource]]
+name = "windows_x86_64"
+sha256 = "fb1f767933b9a3c4676599457844abbd8e02c2ad5d363adb60883257836d9938"
+url = "https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6-windows-x86_64.zip"
+
+[[resource]]
+name = "windows_arm64"
+sha256 = "1e83848461b22d51420669fffd1baf9ad2fe3769d78a6a74e025acd483f35a0d"
+url = "https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6-windows-arm64.zip"
