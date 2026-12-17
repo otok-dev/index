@@ -1,0 +1,18 @@
+api = 1
+cxx-standard = ">= 14"
+description = "lexertl: a header-only lexical analyser generator library: rules of regular expressions built into a state machine at run time, matched by lookup, or generated as C++ code."
+format = 1
+keywords = [ "lexer", "lexical-analysis", "regex", "tokenizer", "cpp", "header-only" ]
+library = "lexertl"
+license = "BSL-1.0"
+recipe = "apotocki/lexertl"
+recipe-sha256 = "4146861fd2d147ee92677e9694fc85547c79b19e8712e09595c9fe1c88049df3"
+recipe-source = { commit = "d257fb21896d981a966b2e3d5c00d8f1fc50fa4e", git = "https://github.com/otok-dev/recipes", path = "recipes/lexertl/1.3/apple" }
+revision = 1
+source = { commit = "e6f3402d186148bd4b42dc704bedb83a185f0373", git = "https://github.com/BenHanson/lexertl14" }
+variant = "apple"
+version = "1.3.6"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
