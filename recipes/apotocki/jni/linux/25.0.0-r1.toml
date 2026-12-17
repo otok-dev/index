@@ -1,0 +1,19 @@
+api = 1
+c-standard = ">= 99"
+description = "JNI headers of OpenJDK (jni.h, jni_md.h): the Java Native Interface for native libraries that implement or call Java methods."
+format = 1
+keywords = [ "jni", "java", "jvm", "openjdk", "native", "header-only" ]
+library = "jni"
+license = "GPL-2.0-only WITH Classpath-exception-2.0"
+published = 2026-12-17T17:28:39Z
+recipe = "apotocki/jni"
+recipe-sha256 = "f962ca54427f601b7316f6bbf37814949a493d28089f24023ec71691209bcfda"
+recipe-source = { commit = "096ce0d92728dc799f1112349d01959691ec8dc6", git = "https://github.com/otok-dev/recipes", path = "recipes/jni/25/linux" }
+revision = 1
+source = { commit = "6c48f4ed707bf0b15f9b6098de30db8aae6fa40f", git = "https://github.com/openjdk/jdk", tag = "jdk-25-ga" }
+variant = "linux"
+version = "25.0.0"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
