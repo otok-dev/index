@@ -1,0 +1,19 @@
+api = 1
+cxx-standard = ">= 14"
+description = "lexertl: a header-only lexical analyser generator library: rules of regular expressions built into a state machine at run time, matched by lookup, or generated as C++ code."
+format = 1
+keywords = [ "lexer", "lexical-analysis", "regex", "tokenizer", "cpp", "header-only" ]
+library = "lexertl"
+license = "BSL-1.0"
+published = 2026-12-17T17:02:17Z
+recipe = "apotocki/lexertl"
+recipe-sha256 = "f545d03ac14e9ef2f0600729da784f53d68c69c4e879b3af391acbe041584d86"
+recipe-source = { commit = "d257fb21896d981a966b2e3d5c00d8f1fc50fa4e", git = "https://github.com/otok-dev/recipes", path = "recipes/lexertl/1.3/android" }
+revision = 1
+source = { commit = "e6f3402d186148bd4b42dc704bedb83a185f0373", git = "https://github.com/BenHanson/lexertl14" }
+variant = "android"
+version = "1.3.6"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
