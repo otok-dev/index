@@ -1,0 +1,33 @@
+api = 1
+description = "CMake, the cross-platform build system generator, as Kitware releases it."
+format = 1
+keywords = [ "build", "tool" ]
+library = "cmake"
+license = "BSD-3-Clause"
+recipe = "apotocki/cmake"
+recipe-sha256 = "4e60d1466733f64a10879faa9db22f15996946fa381033d1f7c07850beb56dd6"
+recipe-source = { commit = "4ac0f82f96cbd549e6cf3144d745d5aaf2b01b7a", git = "https://github.com/otok-dev/recipes", path = "recipes/cmake/4.4/linux" }
+revision = 1
+source = { sha256 = "814609883f3d57633ab53defef863f2fcee85ecf6a5f8fe09017dbabe24e102d", url = "https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6.tar.gz" }
+variant = "linux"
+version = "4.4.6"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[tool]
+programs = [ "cmake", "ctest", "cpack" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
+
+[[resource]]
+name = "linux_x86_64"
+sha256 = "6d70949b8a8c62c17cab98491393f25c416928ef55dabd200082a3a62714fe2c"
+url = "https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6-linux-x86_64.tar.gz"
+
+[[resource]]
+name = "linux_arm64"
+sha256 = "ea5acf4417ff97ff7fc6f3428d7e0784818e60f27de644b48a65b569d072d4f1"
+url = "https://github.com/Kitware/CMake/releases/download/v4.4.6/cmake-4.4.6-linux-aarch64.tar.gz"
