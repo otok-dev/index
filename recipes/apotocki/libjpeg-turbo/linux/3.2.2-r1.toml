@@ -1,0 +1,30 @@
+api = 1
+description = "libjpeg-turbo, a JPEG image codec with SIMD acceleration: the libjpeg API and, optionally, the TurboJPEG API."
+format = 1
+keywords = [ "image", "jpeg", "codec" ]
+library = "libjpeg-turbo"
+license = "IJG AND BSD-3-Clause AND Zlib"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-18T08:35:56Z
+recipe = "apotocki/libjpeg-turbo"
+recipe-sha256 = "9a75310f52b6f2679584e542b2ad0953706837b17499ee5d66b25356fdaa8811"
+recipe-source = { commit = "d0e3174f19c34f2fcac46b56d1e30f6806e356f5", git = "https://github.com/otok-dev/recipes", path = "recipes/libjpeg-turbo/3.2/linux" }
+revision = 1
+source = { sha256 = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a", url = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz" }
+variant = "linux"
+version = "3.2.2"
+
+[options.api]
+default = "libjpeg"
+doc = "The library: libjpeg (jpeglib.h) or TurboJPEG (turbojpeg.h, a higher-level API with its own PNG and PPM readers). The static TurboJPEG library holds the libjpeg code as well, the shared one does not export it."
+type = "enum"
+values = [ "libjpeg", "turbojpeg" ]
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+nasm = { default-recipe = "apotocki/nasm", version = ">= 2.14", when = { arch = [ "x86_64" ] } }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
