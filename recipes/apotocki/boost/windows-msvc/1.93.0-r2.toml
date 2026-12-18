@@ -1,0 +1,69 @@
+api = 1
+cxx-standard = ">= 11"
+description = "Boost C++ libraries: the headers, and the compiled libraries a project selects."
+format = 1
+keywords = [ "boost", "cpp" ]
+library = "boost"
+license = "BSL-1.0"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-18T08:40:55Z
+recipe = "apotocki/boost"
+recipe-sha256 = "4826841c862ac57ece1b47b39165b89f7caf79a37d7e7dbbb2230fc85520eb48"
+recipe-source = { commit = "2f72104837c57a815fded0172d0c04632c570455", git = "https://github.com/otok-dev/recipes", path = "recipes/boost/1.93/windows-msvc" }
+revision = 2
+source = { mirrors = [ "https://sourceforge.net/projects/boost/files/boost/1.93.0/boost_1_93_0.tar.bz2" ], sha256 = "f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb", url = "https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2" }
+variant = "windows-msvc"
+version = "1.93.0"
+
+[deps.icu4c]
+default-recipe = "apotocki/icu4c"
+version = ">= 70"
+when = { option = "icu" }
+
+[options.icu]
+default = false
+doc = "ICU (the icu4c recipe) as the backend of Boost.Locale and for the Unicode support of Boost.Regex (boost/regex/icu.hpp). The products of Boost then hold ICU's libraries, which a static link takes only as far as it uses them."
+type = "bool"
+
+[options.libraries]
+additive = true
+default = []
+doc = "The compiled libraries to build (b2 --with-<library>); each becomes a product. Without any, Boost is its headers. container is header-only from 1.93: it adds nothing, Boost holds it."
+type = "list"
+values = [
+"atomic",
+"charconv",
+"chrono",
+"cobalt",
+"container",
+"context",
+"contract",
+"coroutine",
+"date_time",
+"exception",
+"fiber",
+"filesystem",
+"graph",
+"iostreams",
+"json",
+"locale",
+"log",
+"math",
+"nowide",
+"process",
+"program_options",
+"random",
+"regex",
+"serialization",
+"stacktrace",
+"test",
+"thread",
+"timer",
+"type_erasure",
+"url",
+"wave"
+]
+
+[platforms]
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
