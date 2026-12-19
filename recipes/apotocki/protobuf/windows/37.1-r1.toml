@@ -1,0 +1,47 @@
+api = 1
+cxx-standard = ">= 17"
+description = "Protocol Buffers, Google's data interchange format: the C++ runtime, and protoc for the build machine."
+format = 1
+keywords = [ "protobuf", "serialization", "rpc" ]
+library = "protobuf"
+license = "BSD-3-Clause"
+linkage = [ "static" ]
+recipe = "apotocki/protobuf"
+recipe-sha256 = "f43cd855ad59c134a50b7736811bdac6f86fc533c7a81a93650cf584648603a9"
+recipe-source = { commit = "d6d40bf4c5d3566bb362950d9316032dbad49a53", git = "https://github.com/otok-dev/recipes", path = "recipes/protobuf/37/windows" }
+revision = 1
+source = { sha256 = "860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61", url = "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz" }
+variant = "windows"
+version = "37.1"
+
+[deps.abseil]
+default-recipe = "apotocki/abseil"
+version = ">= 20260000"
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+version = ">= 1.2"
+when = { option = "zlib" }
+
+[options.runtime]
+default = "full"
+doc = "The runtime: full (libprotobuf: reflection, descriptors, text and JSON) or lite (libprotobuf-lite: messages optimized for code size, no reflection). A program uses one of them."
+type = "enum"
+values = [ "full", "lite" ]
+
+[options.zlib]
+additive = true
+default = false
+doc = "GzipOutputStream and ZeroCopyGzip streams, with zlib."
+type = "bool"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "protoc" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
