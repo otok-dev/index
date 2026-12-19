@@ -1,0 +1,39 @@
+api = 1
+cxx-standard = ">= 17"
+description = "Protocol Buffers, Google's data interchange format: the C++ runtime."
+format = 1
+keywords = [ "protobuf", "serialization", "rpc" ]
+library = "protobuf"
+license = "BSD-3-Clause"
+linkage = [ "static" ]
+recipe = "apotocki/protobuf"
+recipe-sha256 = "0bc77c5d0750e90ed38ceb320da28853b5f5f26dbddc796970382c1986e4caa4"
+recipe-source = { commit = "cc9b1512e98cdb5d8d219d3e5182930e44ed503d", git = "https://github.com/otok-dev/recipes", path = "recipes/protobuf/37/android" }
+revision = 1
+source = { sha256 = "860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61", url = "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz" }
+variant = "android"
+version = "37.1"
+
+[deps.abseil]
+default-recipe = "apotocki/abseil"
+version = ">= 20260000"
+
+[options.runtime]
+default = "full"
+doc = "The runtime: full (libprotobuf: reflection, descriptors, text and JSON) or lite (libprotobuf-lite: messages optimized for code size, no reflection). A program uses one of them."
+type = "enum"
+values = [ "full", "lite" ]
+
+[options.zlib]
+additive = true
+default = false
+doc = "GzipOutputStream and ZeroCopyGzip streams, with zlib."
+type = "bool"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
