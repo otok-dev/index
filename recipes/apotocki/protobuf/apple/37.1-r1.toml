@@ -1,0 +1,42 @@
+api = 1
+cxx-standard = ">= 17"
+description = "Protocol Buffers, Google's data interchange format: the C++ runtime, and protoc for the build machine."
+format = 1
+keywords = [ "protobuf", "serialization", "rpc" ]
+library = "protobuf"
+license = "BSD-3-Clause"
+linkage = [ "static" ]
+recipe = "apotocki/protobuf"
+recipe-sha256 = "47db142607733994f4c11f12e193c090036b9d7da8a24572db3bb3ef70b0ce4e"
+recipe-source = { commit = "c5253a90851c4f61a3263c609eae92689353a8e2", git = "https://github.com/otok-dev/recipes", path = "recipes/protobuf/37/apple" }
+revision = 1
+source = { sha256 = "860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61", url = "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protobuf-37.1.tar.gz" }
+variant = "apple"
+version = "37.1"
+
+[deps.abseil]
+default-recipe = "apotocki/abseil"
+version = ">= 20260000"
+
+[options.runtime]
+default = "full"
+doc = "The runtime: full (libprotobuf: reflection, descriptors, text and JSON) or lite (libprotobuf-lite: messages optimized for code size, no reflection). A program uses one of them."
+type = "enum"
+values = [ "full", "lite" ]
+
+[options.zlib]
+additive = true
+default = false
+doc = "GzipOutputStream and ZeroCopyGzip streams, with zlib."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[tool]
+programs = [ "protoc" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
