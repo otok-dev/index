@@ -1,0 +1,23 @@
+api = 1
+description = "nghttp3, an implementation of RFC 9114 HTTP/3 mapping over QUIC and RFC 9204 QPACK in C."
+format = 1
+keywords = [ "http3", "quic", "qpack", "http" ]
+library = "nghttp3"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-20T15:59:57Z
+recipe = "apotocki/nghttp3"
+recipe-sha256 = "2991dd77eb13b0f6b84cbfe7f1b13864ff2ee741c75db2661ee95308e76ae42d"
+recipe-source = { commit = "12cbfb37bc26e6c90bb8ced6de9bd00d556c9d49", git = "https://github.com/otok-dev/recipes.git", path = "recipes/nghttp3/1.20/linux" }
+revision = 1
+source = { sha256 = "f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864", url = "https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.xz" }
+variant = "linux"
+version = "1.20.0"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
