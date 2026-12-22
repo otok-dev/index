@@ -1,0 +1,18 @@
+api = 1
+cxx-standard = ">= 20"
+description = "DataForge: declarative, composable C++20 data-transformation pipelines: encodings, compression, ciphers, hashes, public-key cryptography, Unicode."
+format = 1
+keywords = [ "encoding", "compression", "cryptography", "hash", "unicode", "base64", "pipeline", "header-only" ]
+library = "dataforge"
+license = "BSL-1.0"
+recipe = "apotocki/dataforge"
+recipe-sha256 = "6f13b5333ef56bcedb68e456381af4f7c46011dd713c7a45a8b690287b63c5d9"
+recipe-source = { commit = "f5382807d0652d98189bfbee0e667ffecfd6218a", git = "https://github.com/apotocki/dataforge", path = "recipe/windows" }
+revision = 1
+source = { commit = "5b1337465baa4784ece25b673e44600f05585b0b", git = "https://github.com/apotocki/dataforge" }
+variant = "windows"
+version = "0.1.11"
+
+[platforms]
+build-on = [ "windows/msvc", "linux/clang-cl" ]
+supported = [ "windows" ]
