@@ -1,0 +1,23 @@
+api = 1
+description = "nghttp3, an implementation of RFC 9114 HTTP/3 mapping over QUIC and RFC 9204 QPACK in C."
+format = 1
+keywords = [ "http3", "quic", "qpack", "http" ]
+library = "nghttp3"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-20T15:42:54Z
+recipe = "apotocki/nghttp3"
+recipe-sha256 = "b1fc99e861c0f549b94ff71e575652ab5a6ca419000e536401f62a1b5a507fd3"
+recipe-source = { commit = "67761c9511c3a8988fb5f14abeaa89f16765a819", git = "https://github.com/otok-dev/recipes", path = "recipes/nghttp3/1.20/apple" }
+revision = 1
+source = { sha256 = "f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864", url = "https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.xz" }
+variant = "apple"
+version = "1.20.0"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
