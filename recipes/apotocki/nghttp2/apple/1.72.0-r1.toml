@@ -1,0 +1,23 @@
+api = 1
+description = "nghttp2, an implementation of HTTP/2 and its header compression algorithm HPACK in C."
+format = 1
+keywords = [ "http2", "hpack", "http" ]
+library = "nghttp2"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-22T15:29:05Z
+recipe = "apotocki/nghttp2"
+recipe-sha256 = "8adc7ee162b165ab8f49fc27e4cf1aa9a23a2abb414d31557fff00e02eede6a3"
+recipe-source = { commit = "0a658cf15c317c030d13b97410361b88f24afeb2", git = "https://github.com/otok-dev/recipes", path = "recipes/nghttp2/1.72/apple" }
+revision = 1
+source = { sha256 = "19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e", url = "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz" }
+variant = "apple"
+version = "1.72.0"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
