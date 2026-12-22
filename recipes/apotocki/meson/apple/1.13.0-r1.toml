@@ -1,0 +1,24 @@
+api = 1
+description = "Meson, the build system: meson.py and its mesonbuild package, run by Python."
+format = 1
+keywords = [ "build", "tool" ]
+library = "meson"
+license = "Apache-2.0"
+published = 2026-12-22T15:28:45Z
+recipe = "apotocki/meson"
+recipe-sha256 = "113aeeb87dbfee5a4c6ace7f0558089b9033817bfbd1c02dfdf10cb792402e85"
+recipe-source = { commit = "41f0b5e9ee41d6262fd928b5451aa832c31e4878", git = "https://github.com/otok-dev/recipes", path = "recipes/meson/1.13/apple" }
+revision = 1
+source = { sha256 = "9c689a80a73bd51d98868f463f3554a64e4def838a609c2bfd223f048b0c2d02", url = "https://github.com/mesonbuild/meson/releases/download/1.13.0/meson-1.13.0.tar.gz" }
+variant = "apple"
+version = "1.13.0"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "macosx" ]
+
+[tool]
+programs = [ "meson" ]
+
+[toolchains]
+python = { default-recipe = "apotocki/python", version = ">= 3.10" }
