@@ -1,0 +1,68 @@
+api = 1
+description = "Capstone, a disassembly framework for x86, ARM, ARM64, RISC-V, MIPS, PowerPC and other processors."
+format = 1
+keywords = [ "disassembler", "disassembly", "reverse-engineering", "x86", "arm" ]
+library = "capstone"
+license = "BSD-3-Clause AND NCSA"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-22T15:15:45Z
+recipe = "apotocki/capstone"
+recipe-sha256 = "feb4b335b75ef21b4973d792117080fdf774eeeccb86ffc17caab0c9c447aeea"
+recipe-source = { commit = "d744867a5f9b5e100f25128f0587e8de53f47e70", git = "https://github.com/otok-dev/recipes", path = "recipes/capstone/5.0/apple" }
+revision = 1
+source = { commit = "022575848782a4801fd150fdbc927effcbca0864", git = "https://github.com/capstone-engine/capstone", tag = "5.0.9" }
+variant = "apple"
+version = "5.0.9"
+
+[options.architectures]
+additive = true
+default = [
+"arm",
+"arm64",
+"bpf",
+"evm",
+"m68k",
+"m680x",
+"mips",
+"mos65xx",
+"ppc",
+"riscv",
+"sh",
+"sparc",
+"sysz",
+"tms320c64x",
+"tricore",
+"wasm",
+"x86",
+"xcore"
+]
+doc = "The processors Capstone disassembles; fewer make a smaller library. cs_open fails with CS_ERR_ARCH for one left out (cs_support tells)."
+type = "list"
+values = [
+"arm",
+"arm64",
+"bpf",
+"evm",
+"m68k",
+"m680x",
+"mips",
+"mos65xx",
+"ppc",
+"riscv",
+"sh",
+"sparc",
+"sysz",
+"tms320c64x",
+"tricore",
+"wasm",
+"x86",
+"xcore"
+]
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
