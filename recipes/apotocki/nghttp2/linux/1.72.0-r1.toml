@@ -1,0 +1,23 @@
+api = 1
+description = "nghttp2, an implementation of HTTP/2 and its header compression algorithm HPACK in C."
+format = 1
+keywords = [ "http2", "hpack", "http" ]
+library = "nghttp2"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/nghttp2"
+recipe-sha256 = "a32a99441932dab7e05e9b987a64873bf3d8a8c97b3711d4e4baaec8ab22f458"
+recipe-source = { commit = "d4c600abf43a1ec9a2f5390d219ae51dfef240d2", git = "https://github.com/otok-dev/recipes.git", path = "recipes/nghttp2/1.72/linux" }
+revision = 1
+source = { sha256 = "19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e", url = "https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz" }
+variant = "linux"
+version = "1.72.0"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+pkg-config = false
