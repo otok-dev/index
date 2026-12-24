@@ -1,0 +1,21 @@
+api = 1
+description = "Sodium, a modern, easy-to-use library for encryption, decryption, signatures, password hashing and more."
+format = 1
+keywords = [ "crypto", "cryptography", "encryption", "signatures", "nacl" ]
+library = "libsodium"
+license = "ISC"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/libsodium"
+recipe-sha256 = "d368755a5f9cc5fe14d56f26b2b9a0b83df1ccb9fc9386f5e3afc291121fc12b"
+recipe-source = { commit = "67d5764149039669f9367a29791c9f486eda7fda", git = "https://github.com/otok-dev/recipes", path = "recipes/libsodium/1.0/apple" }
+revision = 1
+source = { mirrors = [ "https://github.com/jedisct1/libsodium/releases/download/1.0.23-RELEASE/libsodium-1.0.23.tar.gz" ], sha256 = "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4", url = "https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz" }
+variant = "apple"
+version = "1.0.23"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
