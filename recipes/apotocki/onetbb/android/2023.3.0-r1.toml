@@ -1,0 +1,23 @@
+api = 1
+description = "oneTBB, a C++ library of parallel algorithms, concurrent containers and a work-stealing task scheduler, with the scalable allocator tbbmalloc."
+format = 1
+keywords = [ "parallel", "threading", "tasks", "concurrency", "allocator" ]
+library = "onetbb"
+license = "Apache-2.0"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-24T19:46:10Z
+recipe = "apotocki/onetbb"
+recipe-sha256 = "dcf35012e2b42fa6604b93b25132e485fb3e7f475c3691a44018dff23c4e7fca"
+recipe-source = { commit = "c8aad3254167809ea6dc5c9f044d7026bfe18cd2", git = "https://github.com/otok-dev/recipes", path = "recipes/onetbb/2023/android" }
+revision = 1
+source = { commit = "ffcea93a2c43897055bc98b8df296ced0a5faa45", git = "https://github.com/uxlfoundation/oneTBB", tag = "v2023.3.0" }
+variant = "android"
+version = "2023.3.0"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
