@@ -1,0 +1,22 @@
+api = 1
+description = "Sodium, a modern, easy-to-use library for encryption, decryption, signatures, password hashing and more."
+format = 1
+keywords = [ "crypto", "cryptography", "encryption", "signatures", "nacl" ]
+library = "libsodium"
+license = "ISC"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-24T19:38:27Z
+recipe = "apotocki/libsodium"
+recipe-sha256 = "aefc23eee0de83eb7d55cc17bde523121a1a881170d0c40dbf05144972b02c89"
+recipe-source = { commit = "26ed40a30eaa611c7bc27b94b34fb987cd794cca", git = "https://github.com/otok-dev/recipes", path = "recipes/libsodium/1.0/android" }
+revision = 1
+source = { mirrors = [ "https://github.com/jedisct1/libsodium/releases/download/1.0.23-RELEASE/libsodium-1.0.23.tar.gz" ], sha256 = "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4", url = "https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz" }
+variant = "android"
+version = "1.0.23"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
