@@ -1,0 +1,73 @@
+api = 1
+cxx-standard = ">= 23"
+description = "otok, the dependency manager that builds native libraries from source, built by otok."
+format = 1
+keywords = [ "package-manager", "build", "dependencies" ]
+library = "otok"
+license = "GPL-3.0-only WITH AdditionRef-otok-output-exception"
+published = 2026-12-24T20:12:16Z
+recipe = "apotocki/otok"
+recipe-sha256 = "1936e4036d6b69086388c587f0fb174b5334ccda2c288c1de2761b801d642997"
+recipe-source = { commit = "62a60e2b0c5f0e1c9b9efc485cb99d56b9f47699", git = "https://github.com/otok-dev/recipes", path = "recipes/otok/0.8/windows" }
+revision = 1
+source = { sha256 = "bfed9c3f01f7338c95bc15c06b41816f40e5a6f5800df30488493eb272f2bbbd", url = "https://github.com/otok-dev/otok/releases/download/v0.8.6/otok-0.8.6.tar.gz" }
+variant = "windows"
+version = "0.8.6"
+
+[deps.bzip2]
+default-recipe = "apotocki/bzip2"
+version = ">= 1.0"
+
+[deps.curl]
+default-recipe = "apotocki/curl"
+requires-options = { tls = "schannel" }
+version = ">= 8.0"
+
+[deps.detours]
+default-recipe = "apotocki/detours"
+version = ">= 4.0"
+
+[deps.inja]
+default-recipe = "apotocki/inja"
+version = ">= 3.4"
+
+[deps.libarchive]
+default-recipe = "apotocki/libarchive"
+requires-options = { bzip2 = true, crypto = "none", lzma = true, xml = "none", zlib = true, zstd = true }
+version = ">= 3.7"
+
+[deps.lz4]
+default-recipe = "apotocki/lz4"
+version = ">= 1.7"
+
+[deps.lzma]
+default-recipe = "apotocki/lzma"
+version = ">= 5.0"
+
+[deps.nlohmann-json]
+default-recipe = "apotocki/nlohmann-json"
+version = ">= 3.11"
+
+[deps.tomlplusplus]
+default-recipe = "apotocki/tomlplusplus"
+requires-options = { compiled = true }
+version = ">= 3.4"
+
+[deps.zlib]
+default-recipe = "apotocki/zlib"
+version = ">= 1.2"
+
+[deps.zstd]
+default-recipe = "apotocki/zstd"
+version = ">= 1.4"
+
+[platforms]
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
+
+[tool]
+programs = [ "otok" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.25" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
