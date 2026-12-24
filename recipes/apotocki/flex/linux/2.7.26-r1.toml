@@ -1,0 +1,28 @@
+api = 1
+description = "flex, the fast lexical analyzer generator, built from source."
+format = 1
+keywords = [ "lexer", "parser", "generator", "tool" ]
+library = "flex"
+license = "BSD-3-Clause-flex AND GPL-3.0-or-later"
+published = 2026-12-24T19:34:19Z
+recipe = "apotocki/flex"
+recipe-sha256 = "562319030c529a73b49f65127eaf0fd90ae68fe486f1a98478901499cbea7355"
+recipe-source = { commit = "7d42af911ed424472ec8a7644518d3fa8a355b91", git = "https://github.com/otok-dev/recipes.git", path = "recipes/flex/2.7/linux" }
+revision = 1
+source = { sha256 = "418b74589bac73cfedf49730422a8ec6bc20f68ff564e9e65aa9a8873f18f0bc", url = "https://github.com/westes/flex/releases/download/v2.7.26/flex-2.7.26.tar.gz" }
+variant = "linux"
+version = "2.7.26"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[tool]
+programs = [ "flex" ]
+
+[tool-deps.m4]
+default-recipe = "apotocki/m4"
+version = ">= 1.4.6"
+
+[toolchains]
+make = { default-recipe = "apotocki/make", version = ">= 3.81" }
