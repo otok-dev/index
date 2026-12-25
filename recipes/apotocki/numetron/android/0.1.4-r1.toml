@@ -1,0 +1,23 @@
+api = 1
+cxx-standard = ">= 23"
+description = "numetron: compile-time and runtime arbitrary-precision integers and decimals (C++23), with x86-64 assembly kernels on Windows and Linux."
+format = 1
+keywords = [ "bignum", "arbitrary-precision", "integer", "decimal" ]
+library = "numetron"
+license = "MIT AND BSL-1.0"
+linkage = [ "static" ]
+recipe = "apotocki/numetron"
+recipe-sha256 = "109e60186c97089ededf2ed24fa90b9c35a23bbee87611b6b6de1ee20ab2b9f5"
+recipe-source = { commit = "8966468e697cb6c99452da49cd82388f577c3da3", git = "https://github.com/apotocki/numetron", path = "recipe/android" }
+revision = 1
+source = { commit = "50fd48195add6bd0a6541f0350dd60284571f8f1", git = "https://github.com/apotocki/numetron" }
+variant = "android"
+version = "0.1.4"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
