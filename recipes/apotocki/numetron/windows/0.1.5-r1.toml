@@ -1,0 +1,30 @@
+api = 1
+cxx-standard = ">= 23"
+description = "numetron: compile-time and runtime arbitrary-precision integers and decimals (C++23), with x86-64 assembly kernels on Windows and Linux."
+format = 1
+keywords = [ "bignum", "arbitrary-precision", "integer", "decimal" ]
+library = "numetron"
+license = "MIT AND BSL-1.0"
+linkage = [ "static" ]
+published = 2026-12-25T23:58:46Z
+recipe = "apotocki/numetron"
+recipe-sha256 = "7d49e05b58f112d41a686b6f8d6a381e8ff824bb455fdea7e9eeeb5a8605707c"
+recipe-source = { commit = "17387cf1937bbd93d565b32fea17b7dc74ed2bc0", git = "https://github.com/apotocki/numetron", path = "recipe/windows" }
+revision = 1
+source = { commit = "01494ad2b5492640bb99b5d370d5ea885bbf13d0", git = "https://github.com/apotocki/numetron" }
+variant = "windows"
+version = "0.1.5"
+
+[options.asm]
+default = true
+doc = "The x86-64 assembly kernels (MASM with MSVC): mul_basecase and sqr_basecase on BMI2 + ADX, add/sub_n, the Karatsuba kernels. false: the library's C++ kernels (NUMETRON_NO_ASM). Only x86-64 has them."
+type = "bool"
+
+[platforms]
+architectures = { windows = [ "x86_64" ] }
+build-on = [ "windows/msvc" ]
+supported = [ "windows" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
