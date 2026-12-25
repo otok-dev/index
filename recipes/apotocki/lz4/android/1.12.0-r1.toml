@@ -1,0 +1,22 @@
+api = 1
+description = "LZ4, an extremely fast lossless compression library."
+format = 1
+keywords = [ "compression", "lz4" ]
+library = "lz4"
+license = "BSD-2-Clause"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/lz4"
+recipe-sha256 = "4d6180d09d1975b5b286b13525271e5cae5b4102ad96bfd12ccf8b9379ba4e05"
+recipe-source = { commit = "0760b8c68916f60963655a31900c3c492e75e1f7", git = "https://github.com/otok-dev/recipes", path = "recipes/lz4/1.12/android" }
+revision = 1
+source = { commit = "36f36d0f3e59668936da3d2b3a48e85cd1613062", git = "https://github.com/lz4/lz4", tag = "v1.12.0" }
+variant = "android"
+version = "1.12.0"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
