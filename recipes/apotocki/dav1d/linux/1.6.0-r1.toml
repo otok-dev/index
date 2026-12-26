@@ -1,0 +1,25 @@
+api = 1
+description = "dav1d, an AV1 decoder focused on speed and correctness."
+format = 1
+keywords = [ "av1", "video", "decoder" ]
+library = "dav1d"
+license = "BSD-2-Clause"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-26T19:42:31Z
+recipe = "apotocki/dav1d"
+recipe-sha256 = "d8928b8997cd1999f24ed319b1ffcb44afceb0183c46a1e0f27cee369cd03c63"
+recipe-source = { commit = "6911957ce729423cf74bacb9118eec50fc6678d4", git = "https://github.com/otok-dev/recipes.git", path = "recipes/dav1d/1.6/linux" }
+revision = 1
+source = { sha256 = "bf6e056c1260cd0de03bacc41a49c738809750c7c3544ec2629070dc512562b7", url = "https://downloads.videolan.org/pub/videolan/dav1d/1.6.0/dav1d-1.6.0.tar.xz" }
+variant = "linux"
+version = "1.6.0"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+meson = { default-recipe = "apotocki/meson", version = ">= 1.2" }
+nasm = { default-recipe = "apotocki/nasm", version = ">= 2.14" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+pkg-config = false
