@@ -1,0 +1,24 @@
+api = 1
+description = "dav1d, an AV1 decoder focused on speed and correctness."
+format = 1
+keywords = [ "av1", "video", "decoder" ]
+library = "dav1d"
+license = "BSD-2-Clause"
+linkage = [ "static", "dynamic" ]
+published = 2026-12-26T20:04:10Z
+recipe = "apotocki/dav1d"
+recipe-sha256 = "2c59a8f2480ecd198afd1bc64e88ecb2f4c487fe405836115719e59e41d0f503"
+recipe-source = { commit = "a4d6fd6885ebb0c09c49c1ab2483cd76375e908f", git = "https://github.com/otok-dev/recipes", path = "recipes/dav1d/1.6/apple" }
+revision = 1
+source = { sha256 = "bf6e056c1260cd0de03bacc41a49c738809750c7c3544ec2629070dc512562b7", url = "https://downloads.videolan.org/pub/videolan/dav1d/1.6.0/dav1d-1.6.0.tar.xz" }
+variant = "apple"
+version = "1.6.0"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+meson = { default-recipe = "apotocki/meson", version = ">= 1.2" }
+nasm = { default-recipe = "apotocki/nasm", version = ">= 2.14" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
