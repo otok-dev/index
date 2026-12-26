@@ -1,0 +1,47 @@
+api = 1
+cxx-standard = ">= 23"
+description = "annium: the compiler and virtual machine of the annium language (C++23), with its compiler of scripts into precompiled images, anniumc."
+format = 1
+keywords = [ "language", "compiler", "interpreter", "virtual-machine", "scripting" ]
+library = "annium"
+license = "MIT"
+linkage = [ "static" ]
+recipe = "apotocki/annium"
+recipe-sha256 = "4f0071170fbecac78743bd64362283b62a5fb2b7642ddc17a138a4650fbb9aa6"
+recipe-source = { commit = "a776ff9e96c136bd2baf2b921d045ba184010ee8", git = "https://github.com/apotocki/annium-lang", path = "recipe/android" }
+revision = 1
+source = { commit = "68fc54fa7864cb7e7255f3176779ecdc029bcc89", git = "https://github.com/apotocki/annium-lang" }
+variant = "android"
+version = "0.1.3"
+
+[deps.boost]
+default-recipe = "apotocki/boost"
+requires-options = { libraries = [ "context", "log", "program_options", "serialization", "thread" ] }
+version = "~> 1.92"
+
+[deps.dataforge]
+default-recipe = "apotocki/dataforge"
+version = "~> 0.1.3"
+
+[deps.lexertl]
+default-recipe = "apotocki/lexertl"
+version = "~> 1.3.6"
+
+[deps.numetron]
+default-recipe = "apotocki/numetron"
+version = "~> 0.1.5"
+
+[deps.sonia-prime]
+default-recipe = "apotocki/sonia-prime"
+version = "~> 0.1.4"
+
+[platforms]
+architectures = { android = [ "arm64-v8a", "x86_64" ] }
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+bison = { default-recipe = "apotocki/bison", version = ">= 3.8" }
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.25" }
+flex = { default-recipe = "apotocki/flex", version = ">= 2.6" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
