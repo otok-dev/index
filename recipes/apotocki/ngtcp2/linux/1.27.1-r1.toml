@@ -1,0 +1,27 @@
+api = 1
+description = "ngtcp2, an implementation of the IETF QUIC protocol (RFC 9000) in C, with OpenSSL as its TLS."
+format = 1
+keywords = [ "quic", "http3", "tls" ]
+library = "ngtcp2"
+license = "MIT"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/ngtcp2"
+recipe-sha256 = "94e24e174d94f8a023f3195977dde151d9ea386e8dab6ee79e82b13ed1194c95"
+recipe-source = { commit = "b76458ae10865c62b98b8bfe0405c74229dc1a10", git = "https://github.com/otok-dev/recipes.git", path = "recipes/ngtcp2/1.27/linux" }
+revision = 1
+source = { sha256 = "efca0b48921a3228f09d902680779654e3b0f96d8bd171f3d38107936d6067b4", url = "https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.1/ngtcp2-1.27.1.tar.xz" }
+variant = "linux"
+version = "1.27.1"
+
+[deps.openssl]
+default-recipe = "apotocki/openssl"
+version = ">= 3.5"
+
+[platforms]
+build-on = [ "linux/gcc", "linux/clang" ]
+supported = [ "linux" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
+pkg-config = { default-recipe = "apotocki/pkgconf", version = ">= 1" }
