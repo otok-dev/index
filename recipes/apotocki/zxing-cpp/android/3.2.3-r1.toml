@@ -1,0 +1,33 @@
+api = 1
+cxx-standard = ">= 20"
+description = "zxing-cpp, a barcode reader and writer for linear and matrix formats: QR Code, Micro QR, rMQR, Aztec, DataMatrix, PDF417, MaxiCode, EAN/UPC, Code 39/93/128, ITF, Codabar, DataBar and others."
+format = 1
+keywords = [ "barcode", "qrcode", "scanner", "zxing" ]
+library = "zxing-cpp"
+license = "Apache-2.0 AND BSD-3-Clause AND CC0-1.0"
+linkage = [ "static", "dynamic" ]
+recipe = "apotocki/zxing-cpp"
+recipe-sha256 = "2da1df0e67e5fb9af8a91518d6e57e744b8a93f8a252bd5108f9bb29fa0fbeaf"
+recipe-source = { commit = "15a0a2173c55ada16af36dc1ca168dcfcf3664e3", git = "https://github.com/otok-dev/recipes", path = "recipes/zxing-cpp/3.2/android" }
+revision = 1
+source = { commit = "ec4fed3acc534e1c53b83f2c172dfc5d2b07fb82", git = "https://github.com/zxing-cpp/zxing-cpp", submodules = true, tag = "v3.2.3" }
+variant = "android"
+version = "3.2.3"
+
+[options.jni]
+default = false
+doc = "Android: libzxingcpp_android.so, the JNI library of zxing-cpp's Android wrapper (wrappers/android), with the reader inside, as the library ZXing of the product ZXing, without headers; data/ of the output has the wrapper's BarcodeReader.kt, the class of zxingcpp.BarcodeReader that loads it, for the app's sources (with the ProGuard rule -keep class zxingcpp.** { *; }: the library makes the class's results through JNI). With writers, also the recipe's writer (android/ZXingCppWriter.cpp) and BarcodeWriter.kt, zxingcpp.BarcodeWriter. Needs linkage = \"dynamic\"."
+type = "bool"
+
+[options.writers]
+default = false
+doc = "The writer of the new backend (ZXING_WRITERS = NEW: CreateBarcode.h, WriteBarcode.h), built from the bundled libzint into the ZXing library; with jni into libzxingcpp_android.so, with zxingcpp.BarcodeWriter."
+type = "bool"
+
+[platforms]
+build-on = [ "*/ndk" ]
+supported = [ "android" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.16" }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10" }
