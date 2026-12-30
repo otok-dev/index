@@ -1,0 +1,29 @@
+api = 1
+cxx-standard = ">= 17"
+description = "toml++, a TOML parser and serializer for C++17 and later: header-only, or compiled as a library."
+format = 1
+keywords = [ "toml", "parser", "serializer", "config", "cpp" ]
+library = "tomlplusplus"
+license = "MIT"
+linkage = [ "static" ]
+recipe = "apotocki/tomlplusplus"
+recipe-sha256 = "86785becb991ebec221ee114dcae459559a80ca98008125fcf528a8a5c020d0d"
+recipe-source = { commit = "0f79d127fa93fd03040427f0d81d7df7efaf8df6", git = "https://github.com/otok-dev/recipes", path = "recipes/tomlplusplus/3.5/apple" }
+revision = 1
+source = { commit = "e2d7b8950b9dc68600c9b4ff6ed0496ffd4d6abc", git = "https://github.com/marzer/tomlplusplus", tag = "v3.5.3" }
+variant = "apple"
+version = "3.5.3"
+
+[options.compiled]
+additive = true
+default = false
+doc = "Compile the implementation into a library (TOML_HEADER_ONLY=0), linked through the product TomlPlusPlusLib, instead of compiling it in every translation unit of the consumer. The headers of the product TomlPlusPlus then need that library."
+type = "bool"
+
+[platforms]
+build-on = [ "macos/xcode" ]
+supported = [ "ios", "iossim", "macosx", "catalyst", "tvos", "tvossim", "watchos", "watchossim", "xros", "xrossim" ]
+
+[toolchains]
+cmake = { default-recipe = "apotocki/cmake", version = ">= 3.20", when = { option = "compiled" } }
+ninja = { default-recipe = "apotocki/ninja", version = ">= 1.10", when = { option = "compiled" } }
